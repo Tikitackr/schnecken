@@ -23,7 +23,8 @@ button,.btn{font:600 17px/1.2 -apple-system,BlinkMacSystemFont,Inter,sans-serif;
 button:active,.btn:active{transform:scale(.96)}button:disabled{opacity:.35}:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
 .zwei,#zur{background:#ffffff24;color:var(--ink);box-shadow:inset 0 1.5px 1px var(--rand),0 3px 10px #0000001a}
 svg{display:block;width:100%;height:auto}[hidden]{display:none!important}#blatt{display:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Animationen laufen für alle; .ruhig schaltet sie ab (Knopf nur bei "Bewegung reduzieren") */
+.ruhig{scroll-behavior:auto}.ruhig *,.ruhig *::before,.ruhig *::after{animation:none!important;transition:none!important}.ruhig .fl{top:var(--y)}#anim{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--soft);font-size:15px;padding:8px 6px;margin:-8px 0}#anim:focus-visible{outline:2px solid #fff}
 </style></head><body>
 <div id="app">
 <style>
@@ -38,7 +39,7 @@ svg{display:block;width:100%;height:auto}[hidden]{display:none!important}#blatt{
 #top .btn{width:100%;margin-top:16px;min-height:58px;font-size:19px}
 </style>
 <div id="bg" aria-hidden="true"></div>
-<section id="top"><div id="zweig"></div><div class="in"><h1>Blätterteig-<br>Schnecken</h1><p>Mit Spinat, Schinken und Gouda.<br><span id="tipp" aria-live="polite">Tippe auf den Stern!</span></p><div id="pic"></div>
+<section id="top"><div id="zweig"></div><div class="in"><h1>Blätterteig-<br>Schnecken</h1><p>Mit Spinat, Schinken und Gouda.<br><span id="tipp" aria-live="polite">Tippe auf den Stern!</span> <button id="anim" hidden></button></p><div id="pic"></div>
 <div class="glas info"><div><b>25 Min.</b><span>Arbeit</span></div><div><b>20 Min.</b><span>im Ofen</span></div><div><b>200 °C</b><span>Ober-/Unterhitze</span></div></div>
 <a class="btn" href="#kochen">Koch-Modus starten</a></div></section>
 <style>
@@ -104,6 +105,8 @@ html{scroll-padding-top:0}
 <main id="blatt"></main>
 <script>{
 const $=i=>document.getElementById(i);
+const ruhig=()=>document.documentElement.classList.contains('ruhig');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){const k=$('anim'),zeigen=()=>k.textContent=ruhig()?'Animationen an':'Animationen aus';try{document.documentElement.classList.toggle('ruhig',localStorage.ruhig=='1')}catch{}k.hidden=false;zeigen();k.onclick=()=>{const r=document.documentElement.classList.toggle('ruhig');try{localStorage.ruhig=r?'1':''}catch{}zeigen()}}
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 // Spirale: k = Versatz der Schicht nach innen (0..1 Windungsabstand)
 const spir=(x,y,r,k=0,T=3.2)=>{const g=r/(T+.3);let d='';for(let a=.25;a<=T;a+=.03){const q=g*(a+.3-k);if(q<0)continue;const w=a*6.283;d+=(d?'L':'M')+(x+q*Math.cos(w)).toFixed(1)+' '+(y+q*Math.sin(w)).toFixed(1)}return d};
@@ -121,7 +124,7 @@ const kugel=(x,y,R,c)=>`<path d="M${x} 0V${y-R}" stroke="#eec36a" stroke-width="
 const G=['#eec36a','#c8923a'],W=['#fff6e6','#e2cfae'],R=['#d8344a','#9a1b2f'],K=[[70,62,13,G],[190,48,11,W],[300,66,15,R],[420,46,11,G],[492,58,13,W],[566,44,11,R],[640,60,14,G],[712,46,12,W],[790,62,14,R],[930,48,11,G],[1050,62,13,W],[1180,50,11,R],[1270,60,13,G]];
 $('zweig').innerHTML=`<svg viewBox="0 0 1300 110" aria-label="Tannenzweig mit klingenden Kugeln"><defs><radialGradient id="hf"><stop offset=".3" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffc95a" stop-opacity="0"/></radialGradient></defs>${z}${K.map((k,i)=>`<g tabindex="0" role="button" aria-label="Kugel ${i+1} klingen lassen" data-t="${i}"><circle cx="${k[0]}" cy="${k[1]}" r="28" fill="#0000"/><circle class="hof" cx="${k[0]}" cy="${k[1]}" r="${k[2]*1.9}" fill="url(#hf)"/>${kugel(...k)}</g>`).join('')}</svg>`}
 {let f='';for(let i=0;i<22;i++){const q=30+rnd()*70,c=['255,201,105','255,120,90','255,236,200','120,210,160'][i%4];f+=`<i class="bo" style="left:${(rnd()*100-8).toFixed(1)}%;top:${(rnd()*100-5).toFixed(1)}%;width:${q|0}px;height:${q|0}px;background:radial-gradient(circle,rgba(${c},.34) 0 58%,rgba(${c},.5) 66%,rgba(${c},0) 71%)"></i>`}
-for(let i=0;i<20;i++){const q=3+rnd()*5;f+=`<i class="fl" style="left:${(rnd()*100).toFixed(1)}%;width:${q}px;height:${q}px;opacity:${(.45+rnd()*.5).toFixed(2)};animation-duration:${(9+rnd()*8).toFixed(1)}s;animation-delay:-${(rnd()*17).toFixed(1)}s"></i>`}$('bg').innerHTML=f}
+for(let i=0;i<20;i++){const q=3+rnd()*5;f+=`<i class="fl" style="--y:${(rnd()*92+4).toFixed(0)}%;left:${(rnd()*100).toFixed(1)}%;width:${q}px;height:${q}px;opacity:${(.45+rnd()*.5).toFixed(2)};animation-duration:${(9+rnd()*8).toFixed(1)}s;animation-delay:-${(rnd()*17).toFixed(1)}s"></i>`}$('bg').innerHTML=f}
 {let b='',l='';for(let z=3;z>=0;z--)for(let i=0;i<=z;i++){const x=220+(i-z/2)*94,y=112+z*82;b+=snail(x,y,43,{k:1,w:1})}
 for(let z=0;z<4;z++)for(let i=0;i<=z+1;i++){const x=220+(i-(z+1)/2)*(94*(z+.55)/(z+1)+8),y=150+z*82+Math.sin(i/(z+1)*3.14)*10,c=['#ffe08a','#ff7a6b','#fff','#8be0b0'][(i+z)%4];l+=`<g class="li"><circle cx="${x}" cy="${y}" r="17" fill="${c}" opacity=".32"/><circle cx="${x}" cy="${y}" r="10" fill="${c}" opacity=".45"/><circle cx="${x}" cy="${y}" r="5.5" fill="#fffdf0"/></g>`}
 $('pic').innerHTML=`<svg viewBox="0 0 440 480" role="img" aria-label="Tannenbaum aus Blätterteig-Schnecken"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".62"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient></defs><ellipse class="sch" cx="220" cy="230" rx="220" ry="235" fill="url(#gl)"/><rect x="198" y="392" width="19" height="84" rx="8" fill="#8a4a22"/><rect x="222" y="392" width="19" height="84" rx="8" fill="#75401e"/>${b}${l}<circle class="sch" cx="220" cy="44" r="70" fill="url(#gl)"/><g id="stern" tabindex="0" role="button" aria-label="Baum anknipsen"><circle cx="220" cy="44" r="44" fill="#0000"/>${stern(220,44,34)}</g></svg>`}
@@ -177,12 +180,12 @@ const rahmen=self!==top;
 if(rahmen){$('druck').textContent='Rezept als Text kopieren';$('dh').textContent='Zum Ausdrucken gibt es das Rezept als PDF.'}
 $('druck').onclick=async()=>{if(!rahmen)return print();try{await navigator.clipboard.writeText(alles());$('druck').textContent='Kopiert!'}catch{$('druck').textContent='Kopieren ging nicht'}setTimeout(()=>$('druck').textContent='Rezept als Text kopieren',2000)};
 // Schritte
-const B=$('bahn'),geh=i=>{B.scrollTo({left:B.children[i].offsetLeft-B.children[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const B=$('bahn'),geh=i=>{B.scrollTo({left:B.children[i].offsetLeft-B.children[0].offsetLeft,behavior:ruhig()?'auto':'smooth'})};
 const wo=()=>{$('wo').textContent=`Schritt ${pos+1} von ${N}`;$('bal').style.width=(pos+1)/N*100+'%';$('zur').disabled=!pos;$('vor').textContent=pos==N-1?'Fertig!':'Weiter'};
 B.onscroll=()=>{const p=Math.min(N-1,Math.round(B.scrollLeft/(B.clientWidth+16)));if(p!=pos){pos=p;wo()}};
 $('zur').onclick=()=>geh(Math.max(0,pos-1));
 $('vor').onclick=()=>{if(pos<N-1)return geh(pos+1);const E=$('ende');$('kuehl').hidden=$('neu').hidden=false;E.scrollIntoView({behavior:'smooth',block:'center'});E.querySelectorAll('.kf').forEach(x=>x.remove());
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<70;i++){const c=document.createElement('i');c.className='kf';c.style.cssText=`left:${Math.random()*100}%;background:${['#f3c969','#fff','#ffe3a1','#6fc59a'][i%4]};animation-delay:${Math.random()*1.4}s`;c.onanimationend=()=>c.remove();E.append(c)}};
+ if(!ruhig())for(let i=0;i<70;i++){const c=document.createElement('i');c.className='kf';c.style.cssText=`left:${Math.random()*100}%;background:${['#f3c969','#fff','#ffe3a1','#6fc59a'][i%4]};animation-delay:${Math.random()*1.4}s`;c.onanimationend=()=>c.remove();E.append(c)}};
 B.onkeydown=e=>{if(e.key=='ArrowRight'){e.preventDefault();geh(Math.min(N-1,pos+1))}if(e.key=='ArrowLeft'){e.preventDefault();geh(Math.max(0,pos-1))}};
 $('neu').onclick=()=>{da=[];zeig();$('kuehl').hidden=$('neu').hidden=true;geh(0);scrollTo({top:0,behavior:'smooth'})};
 // Timer
@@ -221,7 +224,7 @@ const KU=[...document.querySelectorAll('#zweig g[data-t]')];
 const LEITER=[523.25,587.33,659.26,739.99,783.99,880,987.77,1046.5,1174.66,1318.51,1479.98,1567.98,1760];
 const wackel=k=>{if(ruhig()){k.classList.add('hell');setTimeout(()=>k.classList.remove('hell'),230);return}k.classList.remove('schwing');k.getBoundingClientRect();k.classList.add('schwing')};
 KU.forEach((k,i)=>{taste(k,()=>{klang(LEITER[i]);wackel(k)});k.onanimationend=()=>k.classList.remove('schwing')});
-const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+
 const funke=(x,y,dx,dy,q,ms)=>{const f=document.createElement('i');f.style.cssText=`width:${q}px;height:${q}px`;$('schuss').append(f);f.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+dx}px,${y+dy}px) scale(.2)`,opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'}).onfinish=()=>f.remove()};
 // Refrain: Kugel-Index und Schläge
 const JB='6 1 6 1 6 2 6 1 6 1 6 2 6 1 8 1 4 1.5 5 .5 6 4 7 1 7 1 7 1.5 7 .5 7 1 6 1 6 1 6 .5 6 .5 6 1 5 1 5 1 6 1 5 2 8 2'.split(' ').map(Number),BASS=[196,196,196,196,261.63,196,220,146.83];
