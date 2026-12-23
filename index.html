@@ -77,6 +77,25 @@ svg{display:block;width:100%;height:auto}[hidden]{display:none!important}#blatt{
 </style>
 <section id="kochen"><div class="in glas panel"><svg class="haube" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18Q14 3 46 7Q80 0 120 5Q170 -1 214 5Q262 0 300 6Q350 1 378 7Q396 8 397 20Q388 32 374 22Q360 18 350 24Q338 34 326 22Q300 14 280 20Q264 32 250 21Q220 14 196 19Q182 30 168 20Q140 14 122 21Q108 34 94 22Q70 15 52 20Q40 29 28 22Q12 30 4 18Z" fill="#fff"/><path d="M28 22Q40 29 52 20M94 22Q108 34 122 21M168 20Q182 30 196 19M250 21Q264 32 280 20M326 22Q338 34 350 24" fill="none" stroke="#c9d8e6" stroke-width="2.5"/></svg><div class="kopf"><h2>Kochen</h2><span id="wo" aria-live="polite"></span></div><div class="bal"><i id="bal"></i></div><div id="bahn" tabindex="0" aria-label="Kochschritte, seitlich wischen"></div><div class="nav"><button id="zur">Zurück</button><button id="vor">Weiter</button></div></div></section>
 <section id="ende"><div class="in glas"><svg class="haube" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18Q14 3 46 7Q80 0 120 5Q170 -1 214 5Q262 0 300 6Q350 1 378 7Q396 8 397 20Q388 32 374 22Q360 18 350 24Q338 34 326 22Q300 14 280 20Q264 32 250 21Q220 14 196 19Q182 30 168 20Q140 14 122 21Q108 34 94 22Q70 15 52 20Q40 29 28 22Q12 30 4 18Z" fill="#fff"/><path d="M28 22Q40 29 52 20M94 22Q108 34 122 21M168 20Q182 30 196 19M250 21Q264 32 280 20M326 22Q338 34 350 24" fill="none" stroke="#c9d8e6" stroke-width="2.5"/></svg><h2>Frohe Weihnachten und guten Appetit!</h2><p id="kuehl" hidden>Kurz abkühlen lassen, dann warm servieren.</p><p>Vielen Dank fürs Vorbeischauen und viel Spaß beim Backen! Ich wünsche euch schöne Feiertage und einen guten Rutsch ins neue Jahr.</p><p class="von">Herzliche Grüße</p><p id="sig">Euer Thomas</p><button id="neu" hidden>Von vorn beginnen</button></div></section>
+<style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+/* Handy: Startseite und Kochkarte passen in die sichtbare Höhe (svh = ohne Browserleisten) */
+@media(max-width:600px){
+h1 br{display:none}h1{font-size:min(7.9vw,38px);white-space:nowrap}#top p{font-size:16px;line-height:1.35;margin-top:6px}
+#top{padding-top:88px;padding-bottom:8px}.info{padding:10px 4px}.info b{font-size:20px}.info span{font-size:min(3.3vw,13px);white-space:nowrap}#top .btn{margin-top:10px;min-height:50px;font-size:17px}
+#kochen,#zutaten{padding-top:22px;padding-bottom:8px}.panel{padding:20px 16px 14px;border-radius:28px}h2{font-size:27px}
+#zut label{min-height:47px}#zut{font-size:16px}
+.bal{margin:10px 0 4px}.karte h3{font-size:22px;margin:4px 0 5px}.karte p{font-size:17px;line-height:1.34}.karte .tip{font-size:14.5px;margin-top:6px}.karte button{margin:10px 0 6px;min-height:46px;font-size:16px}.nav{margin-top:10px}.nav button{min-height:50px;font-size:17px}
+.karte svg{height:clamp(90px,calc(100svh - 440px),230px)}
+#leiste a,#leiste button{min-height:48px}#leiste{bottom:calc(8px + env(safe-area-inset-bottom,0px))}.ab{height:74px}
+html{scroll-padding-top:0}
+}
+@media(max-width:600px) and (min-height:500px){
+#top{height:calc(100svh - 70px);min-height:430px;max-height:800px}#top .in{height:100%;display:flex;flex-direction:column}#top .in>*{flex:none}
+#top #pic{flex:1 1 0;min-height:0;margin:4px 0 0}#pic svg{height:100%}.info{margin-top:-22px}
+}
+@media(max-width:374px){#zweig{width:1130px}#top{padding-top:78px}}
+</style>
 <div class="ab"></div>
 <nav id="leiste" class="glas" aria-label="Bereiche"><a href="#top"><i></i>Rezept</a><a href="#zutaten"><i></i>Zutaten</a><a href="#kochen"><i></i>Kochen</a><button class="mus" aria-pressed="false">Musik an</button></nav>
 <div id="schuss" aria-hidden="true"></div>
@@ -93,7 +112,7 @@ const kaese=(x,y,r,n)=>flocken(x,y,r,n,(a,b,w)=>`<rect x="${a}" y="${b}" width="
 const wuerze=(x,y,r,n)=>flocken(x,y,r,n,(a,b,w)=>`<rect x="${a}" y="${b}" width="${r*(w%2?.05:.03)}" height="${r*.035}" fill="${['#c9330f','#fff','#e0560f'][w%3]}" transform="rotate(${w} ${a} ${b})"/>`);
 const snail=(x,y,r,o={})=>{const g=r/3.5,p=o.roh?'#f6e3b4':'#dd9434',e=o.roh?'#e3c98d':'#a95f17',L=(k,w,c)=>`<path d="${spir(x,y,r,k)}" fill="none" stroke="${c}" stroke-width="${g*w}" stroke-linecap="round"/>`;
 return `<ellipse cx="${x+r*.07}" cy="${y+r*.13}" rx="${r*1.08}" ry="${r*1.06}" fill="#00000026"/><circle cx="${x}" cy="${y}" r="${r*1.02}" fill="${e}"/>`+L(.62,.3,'#fff3cf')+L(.42,.2,'#2f7a45')+L(.8,.18,'#ee9a92')+L(0,.5,e)+L(.04,.36,p)+(o.roh?'':L(-.06,.08,'#f7c873'))+(o.k?kaese(x,y,r*.8,26):'')+(o.w?wuerze(x,y,r*.85,46):'')};
-const S=(h,b='#f3dfb0')=>`<svg viewBox="0 0 320 210" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="320" height="210" fill="${b}"/>${h}</svg>`;
+const S=(h,b='#f3dfb0')=>`<svg viewBox="0 0 320 210" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect width="320" height="210" fill="${b}"/>${h}</svg>`;
 const stern=(x,y,R)=>{let p='';for(let i=0;i<10;i++){const a=i*.6283-1.5708,q=i%2?R*.45:R;p+=(x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1)+' '}return `<polygon points="${p}" fill="#f3c969" stroke="#ffe7ad" stroke-width="2" stroke-linejoin="round"/><polygon points="${p}" fill="#c98f2e" opacity=".45" transform="translate(${x} ${y}) scale(.5) translate(${-x} ${-y})"/>`};
 const nadel=(x,y,w,l)=>{let h=`<path d="M${x} ${y}l${(l*Math.cos(w)).toFixed(1)} ${(l*Math.sin(w)).toFixed(1)}" stroke="#5b3a22" stroke-width="3"/>`;for(let t=0;t<l;t+=4)for(const v of[-1,1]){const a=w+v*(.55+rnd()*.3),q=(1-t/l*.55)*24,px=x+t*Math.cos(w),py=y+t*Math.sin(w);h+=`<path d="M${px.toFixed(1)} ${py.toFixed(1)}l${(q*Math.cos(a)).toFixed(1)} ${(q*Math.sin(a)).toFixed(1)}" stroke="${['#1c5a3e','#2c7a54','#164a33'][rnd()*3|0]}" stroke-width="2.6" stroke-linecap="round"/>`}return h};
 const kugel=(x,y,R,c)=>`<path d="M${x} 0V${y-R}" stroke="#eec36a" stroke-width="1.5"/><rect x="${x-4}" y="${y-R-5}" width="8" height="7" rx="1.5" fill="#d9a441"/><circle cx="${x}" cy="${y}" r="${R}" fill="${c[0]}"/><path d="M${x-R*.9} ${y+R*.42}A${R} ${R} 0 0 0 ${x+R*.95} ${y-R*.3}A${R*1.25} ${R*1.25} 0 0 1 ${x-R*.9} ${y+R*.42}" fill="${c[1]}"/><ellipse cx="${x-R*.35}" cy="${y-R*.4}" rx="${R*.24}" ry="${R*.15}" fill="#fff" opacity=".75" transform="rotate(-35 ${x-R*.35} ${y-R*.4})"/>`;
