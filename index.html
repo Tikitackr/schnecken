@@ -23,8 +23,7 @@ button,.btn{font:600 17px/1.2 -apple-system,BlinkMacSystemFont,Inter,sans-serif;
 button:active,.btn:active{transform:scale(.96)}button:disabled{opacity:.35}:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
 .zwei,#zur{background:#ffffff24;color:var(--ink);box-shadow:inset 0 1.5px 1px var(--rand),0 3px 10px #0000001a}
 svg{display:block;width:100%;height:auto}[hidden]{display:none!important}#blatt{display:none}
-/* Animationen laufen für alle; .ruhig schaltet sie ab (Knopf nur bei "Bewegung reduzieren") */
-.ruhig{scroll-behavior:auto}.ruhig *,.ruhig *::before,.ruhig *::after{animation:none!important;transition:none!important}.ruhig .fl{top:var(--y)}#anim{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:var(--soft);font-size:15px;padding:8px 6px;margin:-8px 0}#anim:focus-visible{outline:2px solid #fff}
+
 </style></head><body>
 <div id="app">
 <style>
@@ -34,12 +33,15 @@ svg{display:block;width:100%;height:auto}[hidden]{display:none!important}#blatt{
 #stern{cursor:pointer;transform-box:fill-box;transform-origin:center;animation:ruf 2.2s ease-in-out infinite}@keyframes ruf{50%{transform:scale(1.13)}}.an #stern{animation:none}
 #pic .li,#pic .sch{opacity:0;transition:opacity .5s}.an .li,.an .sch{opacity:1!important}.an .li:nth-of-type(3n){animation:fun 1.6s infinite alternate}.an .li:nth-of-type(3n+1){animation:fun 1.6s .8s infinite alternate}@keyframes fun{to{opacity:.35}}
 .haube{position:absolute;left:14px;right:14px;top:-13px;width:calc(100% - 28px);height:34px;z-index:1}.panel,#ende .in{position:relative}#zweig g:focus:not(:focus-visible),#stern:focus:not(:focus-visible){outline:none}.kf{z-index:2}section{padding-top:26px}
+#himmel{position:relative;height:0;z-index:3}#weih{position:absolute;left:-4px;top:10px;width:min(calc(50% - 30px),236px);cursor:pointer}#weih:focus:not(:focus-visible){outline:none}#weih svg{overflow:visible;animation:schweb 2.6s ease-in-out infinite}@keyframes schweb{0%,100%{transform:translateY(3px) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}#weih.fort{visibility:hidden}#weih.her{animation:her 1.5s cubic-bezier(.2,.7,.3,1)}@keyframes her{from{transform:translate(-70vw,60px) rotate(-14deg)}}
+.lauf{transform-box:fill-box;transform-origin:50% 0;animation:lauf .42s ease-in-out infinite alternate}.lauf.b{animation-direction:alternate-reverse}@keyframes lauf{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+#top #tipp{position:absolute;left:0;top:8px;margin:0;width:calc(50% - 34px);font-weight:600;color:var(--gold)}
 #top{padding-top:98px;position:relative;overflow:hidden}h1{font-size:clamp(42px,11vw,60px)}#top p{font-size:19px;margin-top:10px;max-width:26em}
 #pic{margin:2px 0 0}.info{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:-66px;position:relative;padding:16px 6px;text-align:center}.info div+div{border-left:1px solid var(--line)}.info b{display:block;font-size:25px;letter-spacing:-.03em;line-height:1.1}.info span{font-size:14px;color:var(--soft)}
 #top .btn{width:100%;margin-top:16px;min-height:58px;font-size:19px}
 </style>
 <div id="bg" aria-hidden="true"></div>
-<section id="top"><div id="zweig"></div><div class="in"><h1>Blätterteig-<br>Schnecken</h1><p>Mit Spinat, Schinken und Gouda.<br><span id="tipp" aria-live="polite">Tippe auf den Stern!</span> <button id="anim" hidden></button></p><div id="pic"></div>
+<section id="top"><div id="zweig"></div><div class="in"><h1>Blätterteig-<br>Schnecken</h1><p>Mit Spinat, Schinken und Gouda.</p><div id="himmel"><p id="tipp" aria-live="polite"></p><div id="weih" tabindex="0" role="button" aria-label="Weihnachtsmann losschicken"></div></div><div id="pic"></div>
 <div class="glas info"><div><b>25 Min.</b><span>Arbeit</span></div><div><b>20 Min.</b><span>im Ofen</span></div><div><b>200 °C</b><span>Ober-/Unterhitze</span></div></div>
 <a class="btn" href="#kochen">Koch-Modus starten</a></div></section>
 <style>
@@ -96,6 +98,7 @@ html{scroll-padding-top:0}
 #top #pic{flex:1 1 0;min-height:0;margin:4px 0 0}#pic svg{height:100%}.info{margin-top:-22px}
 }
 @media(max-width:374px){#zweig{width:1130px}#top{padding-top:78px}}
+@media(max-width:600px){#top #tipp{font-size:15px}#weih{top:4px}}
 </style>
 <div class="ab"></div>
 <nav id="leiste" class="glas" aria-label="Bereiche"><a href="#top"><i></i>Rezept</a><a href="#zutaten"><i></i>Zutaten</a><a href="#kochen"><i></i>Kochen</a><button class="mus" aria-pressed="false">Musik an</button></nav>
@@ -105,8 +108,8 @@ html{scroll-padding-top:0}
 <main id="blatt"></main>
 <script>{
 const $=i=>document.getElementById(i);
-const ruhig=()=>document.documentElement.classList.contains('ruhig');
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){const k=$('anim'),zeigen=()=>k.textContent=ruhig()?'Animationen an':'Animationen aus';try{document.documentElement.classList.toggle('ruhig',localStorage.ruhig=='1')}catch{}k.hidden=false;zeigen();k.onclick=()=>{const r=document.documentElement.classList.toggle('ruhig');try{localStorage.ruhig=r?'1':''}catch{}zeigen()}}
+const ruhig=()=>false; // Animationen laufen auf Wunsch immer
+
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 // Spirale: k = Versatz der Schicht nach innen (0..1 Windungsabstand)
 const spir=(x,y,r,k=0,T=3.2)=>{const g=r/(T+.3);let d='';for(let a=.25;a<=T;a+=.03){const q=g*(a+.3-k);if(q<0)continue;const w=a*6.283;d+=(d?'L':'M')+(x+q*Math.cos(w)).toFixed(1)+' '+(y+q*Math.sin(w)).toFixed(1)}return d};
@@ -244,7 +247,7 @@ const jingle=st=>{const S=.29,N=[];let t=0;for(let i=0;i<JB.length;i+=2){const k
   if(!sanft){for(let n=0;n<30;n++){const w=n/30*6.283,q=50+Math.random()*80;funke(x,y,Math.cos(w)*q,Math.sin(w)*q,5+Math.random()*7,900)}
    document.querySelectorAll('#pic .li').forEach((l,n)=>{const b=l.getBoundingClientRect();setTimeout(()=>{for(let m=0;m<5;m++)funke(b.left+b.width/2,b.top+b.height/2,(Math.random()-.5)*70,(Math.random()-.7)*60,4+Math.random()*5,800)},n*45)});
    $('pic').classList.add('gala');setTimeout(()=>$('pic').classList.remove('gala'),1700)}
-  $('tipp').textContent='Jetzt du: Spiel auf den Kugeln!';laeuft=false};
+  $('tipp').textContent='Jetzt du: Spiel auf den Kugeln!';laeuft=false;zurueck=setTimeout(ankunft,5000)};
  const bild=jetzt=>{if(fertig)return;const z=Math.max(0,jetzt-t0);
   if(z<T){while(i<N.length-2&&z>=N[i+1][0])i++;const[a,k]=N[i],[b,l]=N[i+1],q=(z-a)/(b-a),e=q*q*(3-2*q),lang=b-a>450,tief=sanft?0:Math.min(46,(b-a)*.085);
    const x=Q[k][0]+(Q[l][0]-Q[k][0])*e,y=Q[k][1]+(Q[l][1]-Q[k][1])*e+Math.sin(q*3.1416)*tief-scrollY;setz(x,y,sanft?0:lang?e*360:0,.82);von=[x,y];
@@ -267,7 +270,39 @@ const flug=()=>{const a=$('stern').getBoundingClientRect(),z=KU[6].querySelector
  st.style.transform=`translate(${x0-28}px,${y0-28}px) scale(1.15)`;
  const landen=()=>{if(da)return;da=true;if(!sanft)for(let i=0;i<26;i++){const w=i/26*6.283,q=50+Math.random()*70;funke(x1,y1,Math.cos(w)*q,Math.sin(w)*q,5+Math.random()*6,800)}
   jingle(st)};requestAnimationFrame(bild);setTimeout(landen,D+400)};
-taste($('stern'),()=>{if(laeuft)return;laeuft=true;aus();$('pic').classList.add('an');[784,988,1175,1568,1976].forEach((f,i)=>klang(f,i*.12,.12));
- const hoch=scrollY>10;if(hoch)scrollTo({top:0,behavior:'smooth'});setTimeout(flug,hoch?500:120)});
+// Weihnachtsmann mit Schlitten und zwei Rentieren, fährt nach rechts
+const ren=(x,y,n)=>{const bein=(dx,c)=>`<path class="lauf ${c}" d="M${x+dx} ${y+7}l${c?-3:4} 13l${c?5:-3} 12" fill="none" stroke="#7d4a26" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+return bein(-17,'b')+bein(15,'')+`<path d="M${x-26} ${y-6}q-9 -5 -8 -12q7 1 11 8z" fill="#fff3dc"/><path d="M${x+10} ${y-8}Q${x+22} ${y-14} ${x+27} ${y-32}L${x+42} ${y-24}Q${x+34} ${y-4} ${x+22} ${y+6}Z" fill="#a8683a"/><ellipse cx="${x}" cy="${y}" rx="28" ry="13.5" fill="#a8683a"/><path d="M${x-22} ${y+7}Q${x} ${y+17} ${x+20} ${y+8}Q${x} ${y+11} ${x-22} ${y+7}Z" fill="#d9a878"/><path d="M${x+31} ${y-37}q-9 -8 -7 -21m1 10q-8 -2 -10 -9m13 17q8 -7 7 -18m-1 9q7 -2 8 -8" fill="none" stroke="#e8cfa0" stroke-width="3" stroke-linecap="round"/><path d="M${x+27} ${y-33}q-10 -3 -12 3q6 4 12 2z" fill="#8a5229"/><path d="M${x+25} ${y-31}Q${x+28} ${y-41} ${x+39} ${y-37}L${x+54} ${y-29}Q${x+56} ${y-21} ${x+47} ${y-21}Q${x+34} ${y-20} ${x+27} ${y-25}Z" fill="#b97845"/><circle cx="${x+37}" cy="${y-32}" r="2.2" fill="#24120a"/><circle cx="${x+54}" cy="${y-26}" r="${n?5.5:3.6}" fill="${n?'#ff3b3b':'#3b2012'}"/>${n?`<circle cx="${x+54}" cy="${y-26}" r="11" fill="#ff5a4a" opacity=".35"/>`:''}<path d="M${x+17} ${y-15}Q${x+27} ${y-10} ${x+35} ${y-9}" stroke="#c4243a" stroke-width="5" fill="none"/><circle cx="${x+27}" cy="${y-8}" r="3.6" fill="#f3c969"/><path d="M${x-10} ${y-13}Q${x-13} ${y} ${x-10} ${y+13}" stroke="#c4243a" stroke-width="5" fill="none"/>`+bein(-11,'')+bein(21,'b')};
+const SCHLITTEN=`<svg viewBox="0 0 306 128" aria-hidden="true"><path d="M8 114H96Q124 114 122 92" fill="none" stroke="#f3c969" stroke-width="5" stroke-linecap="round"/><path d="M36 98V113M82 98V113" stroke="#d9a441" stroke-width="4"/>
+<path d="M14 66Q8 28 34 26Q58 28 54 70Z" fill="#8a5a2e"/><path d="M27 30q8 5 15 0" stroke="#f3c969" stroke-width="3.500" fill="none"/><rect x="17" y="13" width="17" height="17" rx="2" fill="#2f8a55" transform="rotate(-12 25 21)"/><path d="M25 12l3 17" stroke="#ffe08a" stroke-width="3"/><rect x="36" y="14" width="13" height="14" rx="2" fill="#fff6e6" transform="rotate(10 42 21)"/><path d="M43 14l-2 14" stroke="#d8344a" stroke-width="3"/>
+<path d="M50 84Q48 48 70 46Q92 48 92 84Z" fill="#d8283f"/><path d="M50 70H92V77H50Z" fill="#2a1512"/><rect x="66" y="68" width="11" height="11" rx="2" fill="none" stroke="#f3c969" stroke-width="3"/>
+<circle cx="74" cy="35" r="12.500" fill="#f6c9a4"/><path d="M61 36Q60 58 76 60Q90 56 87 37Q82 43 75 41Q66 42 61 36Z" fill="#fff"/><path d="M72 41q5 -4 11 0q-5 4 -11 0z" fill="#fff" stroke="#e3e3ea" stroke-width="1"/><circle cx="80" cy="33" r="1.900" fill="#24120a"/><circle cx="86" cy="37" r="3" fill="#ee8f7c"/>
+<path d="M61 28Q62 8 78 10Q88 14 87 28Z" fill="#d8283f"/><path d="M66 14Q50 4 42 18Q54 16 62 25Z" fill="#b91e33"/><circle cx="42" cy="19" r="5.500" fill="#fff"/><rect x="58" y="24" width="32" height="8" rx="4" fill="#fff"/>
+<path d="M70 57L96 62" stroke="#b91e33" stroke-width="11" stroke-linecap="round"/><circle cx="96" cy="62" r="5.500" fill="#fff"/><circle cx="102" cy="63" r="5.500" fill="#2f8a55"/>
+<path d="M10 58Q4 100 34 102H90Q114 102 118 66Q120 54 108 56Q104 80 84 80H46Q28 80 26 60Q20 48 10 58Z" fill="#c4243a"/><path d="M10 58Q4 100 34 102H90Q114 102 118 66" fill="none" stroke="#f3c969" stroke-width="3.500"/><path d="M40 91q8 -9 16 0t16 0t16 0" fill="none" stroke="#f3c969" stroke-width="2.500"/>
+<path d="M103 62Q140 78 190 66M103 65Q160 98 256 60" fill="none" stroke="#f3c969" stroke-width="2"/>${ren(166,78,0)}${ren(238,72,1)}</svg>`;
+$('weih').innerHTML=SCHLITTEN;
+let zurueck;
+const ankunft=()=>{const w=$('weih');$('tipp').textContent='';w.classList.remove('fort');w.classList.add('her');w.onanimationend=e=>{if(e.target==w)w.classList.remove('her')}};
+const konfetti=(x,y)=>{const F=['#d8283f','#f3c969','#2f8a55','#fff','#ff7a6b','#8be0b0','#ffe08a'];for(let i=0;i<110;i++){const c=document.createElement('b'),w=Math.random()*6.283,q=30+Math.random()*170,bx=x+Math.cos(w)*q*1.1,by=y+Math.sin(w)*q*.75-30,g=6+Math.random()*7,d=(Math.random()-.5)*150,o=Math.random()*720;
+ c.style.cssText=`width:${g}px;height:${g*(i%3?1.6:1)}px;background:${F[i%7]};border-radius:${i%3?'2px':'50%'}`;$('schuss').append(c);
+ c.animate([{transform:`translate(${x}px,${y}px) scale(.3)`,easing:'cubic-bezier(.1,.8,.3,1)'},{transform:`translate(${bx}px,${by}px) rotate(${o}deg) rotateX(${o}deg)`,offset:.16,easing:'cubic-bezier(.4,0,.8,.7)'},{transform:`translate(${bx+d}px,${innerHeight+40}px) rotate(${o*3}deg) rotateX(${o*4}deg)`}],{duration:3200+Math.random()*2600,fill:'forwards'}).onfinish=()=>c.remove()}};
+// Fahrt: rechts aus dem Bild hinaus, von links unten wieder herein und in den Stern
+const fahrt=fertig=>{const w=$('weih'),a=w.getBoundingClientRect(),z=$('stern').getBoundingClientRect(),B=Math.max(a.width*1.12,150),H=B*128/306,W=Math.min(innerWidth,document.documentElement.clientWidth),sx=z.left+z.width/2,sy=z.top+z.height/2,mitte=innerWidth/2,rand=Math.min(mitte,520)+B;
+ const x0=a.left+a.width/2,y0=a.top+a.height/2,b3=(P,u)=>[0,1].map(k=>(1-u)**3*P[0][k]+3*(1-u)**2*u*P[1][k]+3*(1-u)*u*u*P[2][k]+u**3*P[3][k]);
+ const P1=[[x0,y0],[x0+20,y0+70],[mitte+rand*.35,y0+40],[mitte+rand,y0-110]],P2=[[mitte-rand,sy+300],[mitte-rand*.35,sy+330],[sx-B*1.05,sy+150],[sx-B*.44,sy+8]];
+ const e=document.createElement('div');e.innerHTML=SCHLITTEN;e.style.width=B+'px';$('schuss').append(e);w.classList.add('fort');
+ const D1=1150,D2=1350,t0=performance.now();let ende=false,letzte=0,vor;
+ for(let i=0;i<20;i++)klang(i%2?2637:3136,i*.125,.035);
+ const treffer=()=>{if(ende)return;ende=true;e.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=()=>e.remove();konfetti(sx-B*.3,sy);fertig()};
+ const bild=t=>{if(ende)return;const q=Math.max(0,t-t0),eins=q<D1,u=eins?(q/D1)**1.6:Math.min(1,((q-D1)/D2)**1.15),[x,y]=b3(eins?P1:P2,u),[nx,ny]=b3(eins?P1:P2,Math.min(1,u+.02)),[lx,ly]=b3(eins?P1:P2,Math.max(0,u-.02));
+  const g=Math.max(-42,Math.min(32,Math.atan2(ny-ly,nx-lx)*57.3));e.style.transform=`translate(${x-B/2}px,${y-H/2}px) rotate(${g}deg)`;
+  if(t-letzte>30){letzte=t;for(let i=0;i<2;i++)funke(x-B*.42,y+H*.35+Math.random()*8,-20-Math.random()*40,Math.random()*34,3+Math.random()*6,750)}
+  q>=D1+D2?treffer():requestAnimationFrame(bild)};
+ e.style.transform=`translate(${x0-B/2}px,${y0-H/2}px)`;requestAnimationFrame(bild);setTimeout(treffer,D1+D2+400)};
+const los=()=>{if(laeuft)return;laeuft=true;clearTimeout(zurueck);$('tipp').textContent='';aus();const hoch=scrollY>10;if(hoch)scrollTo({top:0,behavior:'smooth'});klang(3136,0,.03);
+ const w=$('weih');w.classList.remove('her');
+ setTimeout(()=>fahrt(()=>{$('pic').classList.add('an');[784,988,1175,1568,1976].forEach((f,i)=>klang(f,i*.07,.14));flug()}),hoch?500:20)};
+taste($('stern'),los);taste($('weih'),los);
 zeig();wo();
 }</script></body></html>
