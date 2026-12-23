@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Blätterteig-Schnecken</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ein Weihnachtsrezept von Thomas. Tippe auf den Stern!">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Blätterteig-Schnecken">
+<meta property="og:description" content="Ein Weihnachtsrezept von Thomas. Tippe auf den Stern!">
+<meta property="og:url" content="https://tikitackr.github.io/schnecken/"><meta property="og:image" content="https://tikitackr.github.io/schnecken/vorschau.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2)}@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff2)}@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(fonts/inter-800.woff2)}@font-face{font-family:"Dancing Script";font-weight:700;font-display:swap;src:url(fonts/dancing-700.woff2)}</style>
+<style>
+:root{color-scheme:dark;--bg:#2a0a12;--ink:#fff;--soft:#eadfd6;--line:#ffffff2e;--glas:#2f101885;--rand:#ffffff6b;--fest:#42151f;--rot:#c4243a;--gold:#f3c969}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,Inter,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.06;letter-spacing:-.025em;font-weight:800}h2{font-size:32px}p{margin:0}
+section{padding:18px max(4vw,16px)}.in{max-width:620px;margin:auto}
+.glas{background:var(--glas);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);border-radius:34px;box-shadow:inset 0 1.5px 1px var(--rand),inset 1px 0 1px #ffffff40,inset -1px -1px 1px #ffffff30,0 14px 40px #3a15052e}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glas{background:var(--fest)}}
+button,.btn{font:600 17px/1.2 -apple-system,BlinkMacSystemFont,Inter,sans-serif;min-height:52px;padding:12px 22px;border:0;border-radius:99px;background:linear-gradient(#ffffff2e,#fff0 55%),var(--rot);color:#fff;box-shadow:inset 0 1.5px 1px #ffffff80,inset 0 -1px 1px #00000022,0 6px 16px #8a200c40;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;transition:transform .18s}
+button:active,.btn:active{transform:scale(.96)}button:disabled{opacity:.35}:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
+.zwei,#zur{background:#ffffff24;color:var(--ink);box-shadow:inset 0 1.5px 1px var(--rand),0 3px 10px #0000001a}
+svg{display:block;width:100%;height:auto}[hidden]{display:none!important}#blatt{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="app">
+<style>
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(90% 50% at 50% 38%,#a3202f,#0000 75%),radial-gradient(100% 50% at 0% 100%,#17684a,#0000 75%),radial-gradient(90% 45% at 100% 82%,#0f5039,#0000 75%),radial-gradient(80% 40% at 100% 0%,#6d1020,#0000 75%),#2a0a12}
+.bo{position:absolute;border-radius:50%}.fl{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:schnee linear infinite}@keyframes schnee{to{transform:translate(36px,104vh)}}.unten .fl{animation-play-state:paused}
+#zweig{position:absolute;top:0;left:50%;width:1300px;transform:translateX(-50%)}#zweig g{cursor:pointer;transform-box:fill-box;transform-origin:50% 0}#zweig g:focus-visible{outline:2px solid #fff}#zweig .schwing{animation:schwing .7s ease-out}#zweig .hof{opacity:0}#zweig .schwing .hof{animation:hof .7s ease-out}@keyframes hof{12%{opacity:1}}.weg #stern{visibility:hidden}#schuss{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none}#schuss>*{position:absolute;left:0;top:0}#schuss i{border-radius:50%;background:#ffe9b0;box-shadow:0 0 8px 2px #ffc95a}@keyframes schwing{20%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}}
+#stern{cursor:pointer;transform-box:fill-box;transform-origin:center;animation:ruf 2.2s ease-in-out infinite}@keyframes ruf{50%{transform:scale(1.13)}}.an #stern{animation:none}
+#pic .li,#pic .sch{opacity:0;transition:opacity .5s}.an .li,.an .sch{opacity:1!important}.an .li:nth-of-type(3n){animation:fun 1.6s infinite alternate}.an .li:nth-of-type(3n+1){animation:fun 1.6s .8s infinite alternate}@keyframes fun{to{opacity:.35}}
+.haube{position:absolute;left:14px;right:14px;top:-13px;width:calc(100% - 28px);height:34px;z-index:1}.panel,#ende .in{position:relative}#zweig g:focus:not(:focus-visible),#stern:focus:not(:focus-visible){outline:none}.kf{z-index:2}section{padding-top:26px}
+#top{padding-top:98px;position:relative;overflow:hidden}h1{font-size:clamp(42px,11vw,60px)}#top p{font-size:19px;margin-top:10px;max-width:26em}
+#pic{margin:2px 0 0}.info{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:-66px;position:relative;padding:16px 6px;text-align:center}.info div+div{border-left:1px solid var(--line)}.info b{display:block;font-size:25px;letter-spacing:-.03em;line-height:1.1}.info span{font-size:14px;color:var(--soft)}
+#top .btn{width:100%;margin-top:16px;min-height:58px;font-size:19px}
+</style>
+<div id="bg" aria-hidden="true"></div>
+<section id="top"><div id="zweig"></div><div class="in"><h1>Blätterteig-<br>Schnecken</h1><p>Mit Spinat, Schinken und Gouda.<br><span id="tipp" aria-live="polite">Tippe auf den Stern!</span></p><div id="pic"></div>
+<div class="glas info"><div><b>25 Min.</b><span>Arbeit</span></div><div><b>20 Min.</b><span>im Ofen</span></div><div><b>200 °C</b><span>Ober-/Unterhitze</span></div></div>
+<a class="btn" href="#kochen">Koch-Modus starten</a></div></section>
+<style>
+.panel{padding:24px 20px 20px}.menge{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 14px}#n{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}#n small{display:block;font-size:15px;font-weight:400;letter-spacing:0;color:var(--soft)}
+.step{display:flex;border-radius:99px;background:#ffffff24;box-shadow:inset 0 1.5px 1px var(--rand)}.step button{width:60px;height:48px;min-height:48px;padding:0;background:none;box-shadow:none;color:var(--ink);font-size:27px;font-weight:400}.step button+button{border-left:1px solid var(--line);border-radius:0 99px 99px 0}
+.stand{display:flex;align-items:center;gap:14px;margin-bottom:6px;font-size:16px}.stand svg{width:52px;flex:none}#sp{transition:stroke-dashoffset .5s}
+#zut{list-style:none;margin:0;padding:0}#zut label{display:flex;align-items:center;gap:13px;min-height:52px;border-bottom:1px solid var(--line);cursor:pointer}#zut li:last-child label{border:0}
+#zut input{appearance:none;-webkit-appearance:none;width:27px;height:27px;margin:0;flex:none;border:2px solid var(--soft);border-radius:50%;cursor:pointer}
+#zut input:checked{background:#248a3d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");border-color:#248a3d}
+#zut b{margin-left:auto;text-align:right;white-space:nowrap;font-weight:600}#zut input:checked~*{opacity:.5;text-decoration:line-through}
+.akt{display:grid;gap:10px;margin-top:14px}.hint{font-size:14px;color:var(--soft);margin-top:12px;text-align:center}.hint:empty{display:none}
+</style>
+<section id="zutaten"><div class="in glas panel"><svg class="haube" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18Q14 3 46 7Q80 0 120 5Q170 -1 214 5Q262 0 300 6Q350 1 378 7Q396 8 397 20Q388 32 374 22Q360 18 350 24Q338 34 326 22Q300 14 280 20Q264 32 250 21Q220 14 196 19Q182 30 168 20Q140 14 122 21Q108 34 94 22Q70 15 52 20Q40 29 28 22Q12 30 4 18Z" fill="#fff"/><path d="M28 22Q40 29 52 20M94 22Q108 34 122 21M168 20Q182 30 196 19M250 21Q264 32 280 20M326 22Q338 34 350 24" fill="none" stroke="#c9d8e6" stroke-width="2.5"/></svg><h2>Zutaten</h2>
+<div class="menge"><div id="n" aria-live="polite"></div><div class="step"><button id="minus" aria-label="Weniger">−</button><button id="plus" aria-label="Mehr">+</button></div></div>
+<div class="stand"><svg viewBox="0 0 64 64" aria-hidden="true"><g id="mini"></g></svg><p id="stand" aria-live="polite"></p></div>
+<ul id="zut"></ul>
+<div class="akt"><a class="btn" id="wa" target="_blank" rel="noopener">Einkaufsliste per WhatsApp senden</a><button class="zwei" id="druck">Rezept drucken</button></div>
+<p class="hint" id="dh"></p><p class="hint"><a href="rezept.pdf" style="color:inherit;display:inline-block;padding:10px">Rezept als PDF öffnen</a></p></div></section>
+<style>
+.kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#wo{font-size:15px;color:var(--soft)}
+.bal{height:6px;border-radius:9px;background:var(--line);margin:14px 0 6px;overflow:hidden}.bal i{display:block;height:100%;width:0;background:var(--rot);border-radius:9px;transition:width .35s}
+#bahn{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}#bahn::-webkit-scrollbar{display:none}
+.karte{flex:0 0 100%;scroll-snap-align:center}.karte svg{filter:none}.karte h3{font-size:28px;margin:6px 0 8px}.karte p{font-size:20px;line-height:1.38}.karte .tip{font-size:16px;color:var(--soft);margin-top:10px}.karte button{margin:16px 0 12px;width:100%;box-shadow:inset 0 1.5px 1px #ffffff80}
+.nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:18px}.nav button{min-height:58px;font-size:18px}
+#uhr{position:fixed;left:50%;top:10px;transform:translateX(-50%);width:min(370px,calc(100% - 24px));z-index:5;background:#000;color:#fff;border-radius:40px;padding:10px 10px 10px 22px;display:flex;align-items:center;gap:13px;box-shadow:0 10px 30px #0006;animation:insel .35s cubic-bezier(.3,1.5,.5,1)}@keyframes insel{from{width:120px;opacity:.4}}
+#uhr b{font-size:27px;font-weight:600;color:#ff9f0a;font-variant-numeric:tabular-nums}#uhr span{flex:1;font-size:14px;line-height:1.25}#uhr button{min-height:44px;padding:8px 16px;background:#ff453a33;color:#ff8a80;box-shadow:none}#uhr.fertig{background:#b3200f}#uhr.fertig b,#uhr.fertig button{color:#fff}
+#ende{position:relative;overflow:hidden}#ende .in{position:relative;z-index:1;text-align:center;padding:36px 22px}#ende h2{font-size:36px}#ende p{font-size:18px;margin:14px auto 0;max-width:25em}#ende .von{font-size:16px;color:var(--soft);margin-top:22px}#ende #sig{font:700 46px/1.25 "Dancing Script","Snell Roundhand","Segoe Script",cursive;color:var(--gold);margin:2px 0 4px;padding:0 8px}#sig.schreib{animation:schreib 1.8s ease-in-out both}@keyframes schreib{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}#ende button{margin-top:16px}
+.kf{position:absolute;top:-24px;width:18px;height:18px;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,81% 97%,50% 75%,19% 97%,30% 60%,0 38%,38% 36%);animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(520px)}}
+#leiste{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100% - 24px));z-index:4;display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:99px}
+#leiste a,#leiste button{display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;min-height:54px;padding:4px;border-radius:99px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;background:none;box-shadow:none}
+#leiste a[aria-current],#leiste button[aria-pressed=true]{background:#ffffff2b;color:var(--gold);box-shadow:inset 0 1px 1px var(--rand)}
+#leiste i,.mus::before{content:"";width:22px;height:22px;background:currentColor;clip-path:path("M11 1L21 10H18V20H13V14H9V20H4V10H1Z")}#leiste a:nth-child(2) i{clip-path:path("M1 3H5V7H1ZM8 3H21V7H8ZM1 9.500H5V13.500H1ZM8 9.500H21V13.500H8ZM1 16H5V20H1ZM8 16H21V20H8Z")}#leiste a:nth-child(3) i{clip-path:path("M9 1H13V4H20V7H2V4H9ZM3 9H19V18Q19 21 16 21H6Q3 21 3 18Z")}
+.mus::before{clip-path:path("M8 3L20 1V15A3.600 3 0 1 1 17.500 12.500V5.500L10.500 6.700V18A3.600 3 0 1 1 8 15.300Z")}
+.ab{height:100px}
+@media print{#app{display:none}body{background:#fff;color:#000;font-size:10.5pt;line-height:1.38}#blatt{display:block}@page{size:A4;margin:14mm}#blatt h1{font-size:26pt}#blatt h2{font-size:16pt;margin:6mm 0 2mm}#blatt table{width:100%;border-collapse:collapse}#blatt th,#blatt td{text-align:right;padding:1.2mm 2mm;border-bottom:.3mm solid #bbb}#blatt th:first-child,#blatt td:first-child{text-align:left}#blatt li{margin-bottom:1.6mm;break-inside:avoid}#blatt ol{padding-left:6mm;margin:0}#blatt .w{font-weight:800}}
+</style>
+<section id="kochen"><div class="in glas panel"><svg class="haube" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18Q14 3 46 7Q80 0 120 5Q170 -1 214 5Q262 0 300 6Q350 1 378 7Q396 8 397 20Q388 32 374 22Q360 18 350 24Q338 34 326 22Q300 14 280 20Q264 32 250 21Q220 14 196 19Q182 30 168 20Q140 14 122 21Q108 34 94 22Q70 15 52 20Q40 29 28 22Q12 30 4 18Z" fill="#fff"/><path d="M28 22Q40 29 52 20M94 22Q108 34 122 21M168 20Q182 30 196 19M250 21Q264 32 280 20M326 22Q338 34 350 24" fill="none" stroke="#c9d8e6" stroke-width="2.5"/></svg><div class="kopf"><h2>Kochen</h2><span id="wo" aria-live="polite"></span></div><div class="bal"><i id="bal"></i></div><div id="bahn" tabindex="0" aria-label="Kochschritte, seitlich wischen"></div><div class="nav"><button id="zur">Zurück</button><button id="vor">Weiter</button></div></div></section>
+<section id="ende"><div class="in glas"><svg class="haube" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18Q14 3 46 7Q80 0 120 5Q170 -1 214 5Q262 0 300 6Q350 1 378 7Q396 8 397 20Q388 32 374 22Q360 18 350 24Q338 34 326 22Q300 14 280 20Q264 32 250 21Q220 14 196 19Q182 30 168 20Q140 14 122 21Q108 34 94 22Q70 15 52 20Q40 29 28 22Q12 30 4 18Z" fill="#fff"/><path d="M28 22Q40 29 52 20M94 22Q108 34 122 21M168 20Q182 30 196 19M250 21Q264 32 280 20M326 22Q338 34 350 24" fill="none" stroke="#c9d8e6" stroke-width="2.5"/></svg><h2>Frohe Weihnachten und guten Appetit!</h2><p id="kuehl" hidden>Kurz abkühlen lassen, dann warm servieren.</p><p>Vielen Dank fürs Vorbeischauen und viel Spaß beim Backen! Ich wünsche euch schöne Feiertage und einen guten Rutsch ins neue Jahr.</p><p class="von">Herzliche Grüße</p><p id="sig">Euer Thomas</p><button id="neu" hidden>Von vorn beginnen</button></div></section>
+<div class="ab"></div>
+<nav id="leiste" class="glas" aria-label="Bereiche"><a href="#top"><i></i>Rezept</a><a href="#zutaten"><i></i>Zutaten</a><a href="#kochen"><i></i>Kochen</a><button class="mus" aria-pressed="false">Musik an</button></nav>
+<div id="schuss" aria-hidden="true"></div>
+<div id="uhr" hidden role="timer"><b id="rest"></b><span id="ul"></span><button id="stop">Stopp</button></div>
+</div>
+<main id="blatt"></main>
+<script>{
+const $=i=>document.getElementById(i);
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+// Spirale: k = Versatz der Schicht nach innen (0..1 Windungsabstand)
+const spir=(x,y,r,k=0,T=3.2)=>{const g=r/(T+.3);let d='';for(let a=.25;a<=T;a+=.03){const q=g*(a+.3-k);if(q<0)continue;const w=a*6.283;d+=(d?'L':'M')+(x+q*Math.cos(w)).toFixed(1)+' '+(y+q*Math.sin(w)).toFixed(1)}return d};
+const flocken=(x,y,r,n,f)=>{let s='';for(let i=0;i<n;i++){const a=rnd()*6.283,q=Math.sqrt(rnd())*r;s+=f(x+q*Math.cos(a),y+q*Math.sin(a),rnd()*180|0)}return s};
+const kaese=(x,y,r,n)=>flocken(x,y,r,n,(a,b,w)=>`<rect x="${a}" y="${b}" width="${r*.24}" height="${r*.06}" rx="${r*.03}" fill="${w%3?'#ffd766':'#fff0b8'}" transform="rotate(${w} ${a} ${b})"/>`);
+const wuerze=(x,y,r,n)=>flocken(x,y,r,n,(a,b,w)=>`<rect x="${a}" y="${b}" width="${r*(w%2?.05:.03)}" height="${r*.035}" fill="${['#c9330f','#fff','#e0560f'][w%3]}" transform="rotate(${w} ${a} ${b})"/>`);
+const snail=(x,y,r,o={})=>{const g=r/3.5,p=o.roh?'#f6e3b4':'#dd9434',e=o.roh?'#e3c98d':'#a95f17',L=(k,w,c)=>`<path d="${spir(x,y,r,k)}" fill="none" stroke="${c}" stroke-width="${g*w}" stroke-linecap="round"/>`;
+return `<ellipse cx="${x+r*.07}" cy="${y+r*.13}" rx="${r*1.08}" ry="${r*1.06}" fill="#00000026"/><circle cx="${x}" cy="${y}" r="${r*1.02}" fill="${e}"/>`+L(.62,.3,'#fff3cf')+L(.42,.2,'#2f7a45')+L(.8,.18,'#ee9a92')+L(0,.5,e)+L(.04,.36,p)+(o.roh?'':L(-.06,.08,'#f7c873'))+(o.k?kaese(x,y,r*.8,26):'')+(o.w?wuerze(x,y,r*.85,46):'')};
+const S=(h,b='#f3dfb0')=>`<svg viewBox="0 0 320 210" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="320" height="210" fill="${b}"/>${h}</svg>`;
+const stern=(x,y,R)=>{let p='';for(let i=0;i<10;i++){const a=i*.6283-1.5708,q=i%2?R*.45:R;p+=(x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1)+' '}return `<polygon points="${p}" fill="#f3c969" stroke="#ffe7ad" stroke-width="2" stroke-linejoin="round"/><polygon points="${p}" fill="#c98f2e" opacity=".45" transform="translate(${x} ${y}) scale(.5) translate(${-x} ${-y})"/>`};
+const nadel=(x,y,w,l)=>{let h=`<path d="M${x} ${y}l${(l*Math.cos(w)).toFixed(1)} ${(l*Math.sin(w)).toFixed(1)}" stroke="#5b3a22" stroke-width="3"/>`;for(let t=0;t<l;t+=4)for(const v of[-1,1]){const a=w+v*(.55+rnd()*.3),q=(1-t/l*.55)*24,px=x+t*Math.cos(w),py=y+t*Math.sin(w);h+=`<path d="M${px.toFixed(1)} ${py.toFixed(1)}l${(q*Math.cos(a)).toFixed(1)} ${(q*Math.sin(a)).toFixed(1)}" stroke="${['#1c5a3e','#2c7a54','#164a33'][rnd()*3|0]}" stroke-width="2.6" stroke-linecap="round"/>`}return h};
+const kugel=(x,y,R,c)=>`<path d="M${x} 0V${y-R}" stroke="#eec36a" stroke-width="1.5"/><rect x="${x-4}" y="${y-R-5}" width="8" height="7" rx="1.5" fill="#d9a441"/><circle cx="${x}" cy="${y}" r="${R}" fill="${c[0]}"/><path d="M${x-R*.9} ${y+R*.42}A${R} ${R} 0 0 0 ${x+R*.95} ${y-R*.3}A${R*1.25} ${R*1.25} 0 0 1 ${x-R*.9} ${y+R*.42}" fill="${c[1]}"/><ellipse cx="${x-R*.35}" cy="${y-R*.4}" rx="${R*.24}" ry="${R*.15}" fill="#fff" opacity=".75" transform="rotate(-35 ${x-R*.35} ${y-R*.4})"/>`;
+
+{let z='';for(let x=-10;x<1310;x+=64)z+=nadel(x,-6,.25+rnd()*.35,74)+nadel(x+40,-6,2.6+rnd()*.3,66);
+const G=['#eec36a','#c8923a'],W=['#fff6e6','#e2cfae'],R=['#d8344a','#9a1b2f'],K=[[70,62,13,G],[190,48,11,W],[300,66,15,R],[420,46,11,G],[492,58,13,W],[566,44,11,R],[640,60,14,G],[712,46,12,W],[790,62,14,R],[930,48,11,G],[1050,62,13,W],[1180,50,11,R],[1270,60,13,G]];
+$('zweig').innerHTML=`<svg viewBox="0 0 1300 110" aria-label="Tannenzweig mit klingenden Kugeln"><defs><radialGradient id="hf"><stop offset=".3" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffc95a" stop-opacity="0"/></radialGradient></defs>${z}${K.map((k,i)=>`<g tabindex="0" role="button" aria-label="Kugel ${i+1} klingen lassen" data-t="${i}"><circle cx="${k[0]}" cy="${k[1]}" r="28" fill="#0000"/><circle class="hof" cx="${k[0]}" cy="${k[1]}" r="${k[2]*1.9}" fill="url(#hf)"/>${kugel(...k)}</g>`).join('')}</svg>`}
+{let f='';for(let i=0;i<22;i++){const q=30+rnd()*70,c=['255,201,105','255,120,90','255,236,200','120,210,160'][i%4];f+=`<i class="bo" style="left:${(rnd()*100-8).toFixed(1)}%;top:${(rnd()*100-5).toFixed(1)}%;width:${q|0}px;height:${q|0}px;background:radial-gradient(circle,rgba(${c},.34) 0 58%,rgba(${c},.5) 66%,rgba(${c},0) 71%)"></i>`}
+for(let i=0;i<20;i++){const q=3+rnd()*5;f+=`<i class="fl" style="left:${(rnd()*100).toFixed(1)}%;width:${q}px;height:${q}px;opacity:${(.45+rnd()*.5).toFixed(2)};animation-duration:${(9+rnd()*8).toFixed(1)}s;animation-delay:-${(rnd()*17).toFixed(1)}s"></i>`}$('bg').innerHTML=f}
+{let b='',l='';for(let z=3;z>=0;z--)for(let i=0;i<=z;i++){const x=220+(i-z/2)*94,y=112+z*82;b+=snail(x,y,43,{k:1,w:1})}
+for(let z=0;z<4;z++)for(let i=0;i<=z+1;i++){const x=220+(i-(z+1)/2)*(94*(z+.55)/(z+1)+8),y=150+z*82+Math.sin(i/(z+1)*3.14)*10,c=['#ffe08a','#ff7a6b','#fff','#8be0b0'][(i+z)%4];l+=`<g class="li"><circle cx="${x}" cy="${y}" r="17" fill="${c}" opacity=".32"/><circle cx="${x}" cy="${y}" r="10" fill="${c}" opacity=".45"/><circle cx="${x}" cy="${y}" r="5.5" fill="#fffdf0"/></g>`}
+$('pic').innerHTML=`<svg viewBox="0 0 440 480" role="img" aria-label="Tannenbaum aus Blätterteig-Schnecken"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".62"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient></defs><ellipse class="sch" cx="220" cy="230" rx="220" ry="235" fill="url(#gl)"/><rect x="198" y="392" width="19" height="84" rx="8" fill="#8a4a22"/><rect x="222" y="392" width="19" height="84" rx="8" fill="#75401e"/>${b}${l}<circle class="sch" cx="220" cy="44" r="70" fill="url(#gl)"/><g id="stern" tabindex="0" role="button" aria-label="Baum anknipsen"><circle cx="220" cy="44" r="44" fill="#0000"/>${stern(220,44,34)}</g></svg>`}
+// Bilder zu den Schritten
+const teig=n=>{let s='<rect x="34" y="32" width="258" height="154" rx="6" fill="#0002"/><rect x="28" y="24" width="258" height="154" rx="6" fill="#fbecc3" stroke="#e0c485" stroke-width="2"/>';
+if(n>0){s+='<path d="M44 42Q90 32 150 40T270 42Q276 100 268 150Q200 160 150 152T46 156Q38 100 44 42Z" fill="#fff"/><path d="M60 66q50-16 100 0t92 0M60 100q50-16 100 0t92 0M60 134q50-16 100 0t92 0" stroke="#eee8da" stroke-width="5" fill="none"/>';for(let i=0;i<60;i++){const x=54+rnd()*200,y=48+rnd()*94;s+=`<rect x="${x}" y="${y}" width="7" height="2.5" rx="1" fill="#3f8f4e" transform="rotate(${rnd()*180} ${x} ${y})"/>`}}
+if(n>1){for(let i=0;i<4;i++)s+=`<rect x="${52+i*53}" y="${52+i%2*8}" width="58" height="82" rx="16" fill="#f2a9a1" stroke="#dd857c" stroke-width="2"/>`;for(let i=0;i<20;i++){const x=58+i%7*32+rnd()*8,y=60+(i/7|0)*32+rnd()*8;s+=`<g transform="rotate(${rnd()*360} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="15" ry="9" fill="${i%2?'#2f7a45':'#3f9455'}"/><path d="M${x-13} ${y}h26" stroke="#9fd0a0" stroke-width="1.5"/></g>`}}
+if(n>2)for(let i=0;i<90;i++){const x=54+rnd()*200,y=48+rnd()*96;s+=`<rect x="${x}" y="${y}" width="20" height="4" rx="2" fill="${i%3?'#ffd766':'#ffeaa0'}" transform="rotate(${rnd()*180} ${x} ${y})"/>`}return s};
+const rolle=(gold,x=50,w=200)=>`<path d="M${x} 72h${w}a38 38 0 0 1 0 76H${x}Z" fill="#0002" transform="translate(5 9)"/><path d="M${x} 70h${w}a26 38 0 0 1 0 76H${x}Z" fill="${gold?'#f3bd4c':'#f8e6b8'}"/><path d="M${x} 82h${w+8}" stroke="${gold?'#ffe39a':'#fff8e2'}" stroke-width="8" stroke-linecap="round"/><path d="M${x} 134h${w+8}" stroke="${gold?'#d5962c':'#e4cc92'}" stroke-width="5"/>`+`<g transform="translate(${x} 108) scale(.72 1) translate(${-x} -108)">${snail(x,108,38,{roh:1})}</g>`;
+const blech=o=>{let s='<rect x="16" y="14" width="288" height="182" rx="14" fill="#3b4a44"/><rect x="26" y="24" width="268" height="162" rx="5" fill="#fbf3e0"/>';for(let i=0;i<6;i++)s+=snail(75+i%3*85,65+(i/3|0)*80,31,o);return s};
+const bild=[teig(0),teig(1),teig(2),teig(3),rolle(0,70,180),rolle(1,60,170)+'<g transform="rotate(38 225 62)"><rect x="216" y="-30" width="18" height="72" rx="8" fill="#c9330f"/><rect x="210" y="38" width="30" height="13" fill="#9aa5a0"/><path d="M211 51h28l-4 30h-20z" fill="#f7d98a"/></g>',
+rolle(1,150,110)+snail(48,112,36,{roh:1})+snail(104,112,36,{roh:1})+'<path d="M128 18h9v138q-9-8-9-26z" fill="#cfd8d4"/><rect x="126" y="-14" width="13" height="40" rx="5" fill="#15301f"/>',
+blech({roh:1,k:1}),blech({roh:1,k:1,w:1}),
+'<rect x="30" y="12" width="260" height="190" rx="14" fill="#2c3833"/><circle cx="62" cy="32" r="8" fill="#dfe5da"/><circle cx="88" cy="32" r="8" fill="#dfe5da"/><rect x="200" y="24" width="68" height="17" rx="4" fill="#c9330f"/><rect x="48" y="56" width="224" height="130" rx="10" fill="#7a2c0c"/><rect x="56" y="64" width="208" height="114" rx="6" fill="#f08a2a"/><path d="M56 158h208" stroke="#3b2415" stroke-width="5"/>'+[98,160,222].map(x=>snail(x,126,27,{k:1,w:1})).join('')];
+// Zutaten für 1 Rolle
+const Z=[['Blätterteig (Rolle, 275 g)',1,'Rolle'],['Schmand',100,'g'],['Gartenkräuter, gehackt',2,'EL'],['Babyblattspinat',50,'g'],['Kochschinken in Scheiben',100,'g'],['Junger Gouda, geraspelt',150,'g'],['Parmesan, gehobelt',30,'g'],['Eier',1.5,'Stück'],['Paprika edelsüß',1,'TL'],['Chiliflocken',.5,'TL'],['Flockensalz',.5,'TL']];
+let n=1,da=[],pos=0;try{const s=JSON.parse(localStorage.schnecken||'{}');n=Math.min(6,Math.max(1,s.n|0||1));da=(s.da||[]).filter(i=>Z[i])}catch{}
+const merk=()=>{try{localStorage.schnecken=JSON.stringify({n,da})}catch{}};
+const m=(i,k=n)=>{const[,a,e]=Z[i];let v=a*k;if(i==7)v=Math.ceil(v);const t=v%1?(v>1?(v|0):'')+'½':v;return e=='Stück'?''+t:t+'\u00a0'+(e=='Rolle'&&v>1?'Rollen':e)};
+const g=(a,k=n)=>a*k+'\u00a0g';
+const schritte=()=>[
+['Teig ausrollen',`Backofen auf 200 °C Ober-/Unterhitze vorheizen. Blätterteig entrollen und auf dem Papier liegen lassen.`,n>1?'Jede Rolle einzeln belegen, Zutaten gleichmäßig aufteilen.':'Teig direkt aus dem Kühlschrank verarbeiten.'],
+['Schmand und Kräuter',`${m(1)} Schmand glatt auf den Teig streichen. ${m(2)} gehackte Gartenkräuter darüberstreuen.`,'An einer langen Seite 2 cm Rand frei lassen.'],
+['Schinken und Spinat',`${m(4)} Kochschinken auflegen, dann ${m(3)} Babyblattspinat verteilen.`,'Der Spinat muss trocken sein, sonst weicht der Teig auf.'],
+['Gouda darauf',`${g(100)} geraspelten Gouda verteilen.`,`Die übrigen ${g(50)} kommen später oben drauf.`],
+['Aufrollen und verkleben',`${m(7)} Eier verrühren. Teig von der langen Seite fest aufrollen. Das Ende mit Ei bestreichen und andrücken.`,''],
+['Rundum mit Ei einstreichen','Die ganze Rolle mit Ei einstreichen. Einen Rest Ei aufheben.',''],
+['In Scheiben schneiden','Rolle in etwa 2 cm dicke Scheiben schneiden. Flach auf ein Blech mit Backpapier legen, mit Abstand.','Zu weich zum Schneiden? 15 Minuten kalt stellen.',15,'Kaltstellen'],
+['Mit Käse belegen',`Oben auf die Scheiben ${g(50)} Gouda und ${m(6)} Parmesanhobel geben.`,''],
+['Ei und Gewürze',`Mit dem restlichen Ei beträufeln. ${m(8)} Paprika, ${m(9)} Chiliflocken und ${m(10)} Flockensalz darüberstreuen.`,'Kochen Kinder mit? Ein paar Schnecken ohne Chili lassen.'],
+['Ab in den Ofen','Bei 200 °C Ober-/Unterhitze rund 20 Minuten backen.','Je nach gewünschter Bräune etwas kürzer oder länger.',20,'Schnecken im Ofen']];
+const N=bild.length;
+$('mini').innerHTML=`<path d="${spir(32,32,28)}" fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/><path id="sp" pathLength="100" d="${spir(32,32,28)}" fill="none" stroke="#dd9434" stroke-width="5" stroke-dasharray="100 200"/>`;
+$('zut').innerHTML=Z.map((z,i)=>`<li><label><input type="checkbox" id="z${i}"><span>${z[0]}</span><b></b></label></li>`).join('');
+$('bahn').innerHTML=bild.map((b,i)=>`<article class="karte">${S(b,'none')}<div><h3></h3><p></p><p class="tip"></p></div></article>`).join('');
+const alles=()=>`Blätterteig-Schnecken (${m(0)}, ca. ${n*12} Stück)\n\n`+Z.map((z,i)=>`- ${m(i)} ${i?z[0]:'Blätterteig (je 275 g)'}`).join('\n')+'\n\n'+schritte().map((s,i)=>`${i+1}. ${s[0]}: ${s[1]}${s[2]?' '+s[2]:''}`).join('\n');
+const zeig=()=>{
+ $('n').innerHTML=`${m(0)}<small>ca. ${n*12} Schnecken</small>`;$('minus').disabled=n<2;$('plus').disabled=n>5;
+ document.querySelectorAll('#zut li').forEach((l,i)=>{l.querySelector('b').textContent=m(i);$('z'+i).checked=da.includes(i)});
+ const f=Z.map((_,i)=>i).filter(i=>!da.includes(i));
+ $('sp').style.strokeDashoffset=100-100*da.length/Z.length;$('sp').style.opacity=da.length?1:0;
+ $('stand').textContent=f.length?`${da.length} von ${Z.length} da. Tippe an, was du schon hast.`:'Alles da. Es kann losgehen!';
+ $('wa').hidden=!f.length;$('wa').href='https://wa.me/?text='+encodeURIComponent(`Einkaufsliste Blätterteig-Schnecken (ca. ${n*12} Stück):\n`+f.map(i=>`- ${m(i)} ${i?Z[i][0]:'Blätterteig (je 275 g)'}`).join('\n'));
+ const s=schritte();document.querySelectorAll('.karte').forEach((k,i)=>{k.querySelector('h3').textContent=s[i][0];const p=k.querySelectorAll('p');p[0].textContent=s[i][1];p[1].textContent=s[i][2];
+  if(s[i][3]&&!k.querySelector('button')){const b=document.createElement('button');b.textContent=`Timer starten: ${s[i][3]} Minuten`;b.onclick=()=>start(s[i][3],s[i][4]);p[1].after(b)}});
+ const sp=[...new Set([1,2,3,n])];
+ $('blatt').innerHTML=`<h1>Blätterteig-Schnecken</h1><p>Mit Spinat, Schinken und Gouda. Ca. 12 Schnecken pro Rolle. 25 Min. Arbeit, 20 Min. Backzeit.</p><h2>Zutaten</h2><table><tr><th>Rollen Blätterteig</th>${sp.map(k=>`<th class="${k==n?'w':''}">${k}</th>`).join('')}</tr>${Z.slice(1).map((z,i)=>`<tr><td>${z[0]}</td>${sp.map(k=>`<td class="${k==n&&n>1?'w':''}">${m(i+1,k)}</td>`).join('')}</tr>`).join('')}</table><h2>Zubereitung${n>1?` (Mengen für ${n} Rollen)`:' (Mengen für 1 Rolle)'}</h2><ol>${s.map(x=>`<li><b>${x[0]}.</b> ${x[1]} ${x[2]}</li>`).join('')}</ol>`;
+ merk()};
+$('zut').onchange=e=>{const i=+e.target.id.slice(1);da=e.target.checked?[...da,i]:da.filter(x=>x!=i);zeig()};
+$('minus').onclick=()=>{n--;zeig()};$('plus').onclick=()=>{n++;zeig()};
+// Drucken geht nur außerhalb eines eingebetteten Rahmens, dort wird stattdessen kopiert
+const rahmen=self!==top;
+if(rahmen){$('druck').textContent='Rezept als Text kopieren';$('dh').textContent='Zum Ausdrucken gibt es das Rezept als PDF.'}
+$('druck').onclick=async()=>{if(!rahmen)return print();try{await navigator.clipboard.writeText(alles());$('druck').textContent='Kopiert!'}catch{$('druck').textContent='Kopieren ging nicht'}setTimeout(()=>$('druck').textContent='Rezept als Text kopieren',2000)};
+// Schritte
+const B=$('bahn'),geh=i=>{B.scrollTo({left:B.children[i].offsetLeft-B.children[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const wo=()=>{$('wo').textContent=`Schritt ${pos+1} von ${N}`;$('bal').style.width=(pos+1)/N*100+'%';$('zur').disabled=!pos;$('vor').textContent=pos==N-1?'Fertig!':'Weiter'};
+B.onscroll=()=>{const p=Math.min(N-1,Math.round(B.scrollLeft/(B.clientWidth+16)));if(p!=pos){pos=p;wo()}};
+$('zur').onclick=()=>geh(Math.max(0,pos-1));
+$('vor').onclick=()=>{if(pos<N-1)return geh(pos+1);const E=$('ende');$('kuehl').hidden=$('neu').hidden=false;E.scrollIntoView({behavior:'smooth',block:'center'});E.querySelectorAll('.kf').forEach(x=>x.remove());
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(let i=0;i<70;i++){const c=document.createElement('i');c.className='kf';c.style.cssText=`left:${Math.random()*100}%;background:${['#f3c969','#fff','#ffe3a1','#6fc59a'][i%4]};animation-delay:${Math.random()*1.4}s`;c.onanimationend=()=>c.remove();E.append(c)}};
+B.onkeydown=e=>{if(e.key=='ArrowRight'){e.preventDefault();geh(Math.min(N-1,pos+1))}if(e.key=='ArrowLeft'){e.preventDefault();geh(Math.max(0,pos-1))}};
+$('neu').onclick=()=>{da=[];zeig();$('kuehl').hidden=$('neu').hidden=true;geh(0);scrollTo({top:0,behavior:'smooth'})};
+// Timer
+let ziel=0,takt,ac,letzt=0,name='';
+const piep=()=>{try{for(let i=0;i<3;i++){const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=880;v.gain.value=.25;o.connect(v).connect(ac.destination);o.start(ac.currentTime+i*.3);o.stop(ac.currentTime+i*.3+.16)}}catch{}};
+const tick=()=>{const r=Math.max(0,Math.ceil((ziel-Date.now())/1000));$('rest').textContent=(r/60|0)+':'+String(r%60).padStart(2,'0');if(!r){$('uhr').className='fertig';$('ul').textContent=name+': Zeit ist um!';aus();if(Date.now()-letzt>2000){letzt=Date.now();piep()}}};
+const start=(min,l)=>{try{ac=ac||new AudioContext();ac.resume()}catch{}name=l;ziel=Date.now()+min*6e4;$('uhr').className='';$('uhr').hidden=false;$('ul').textContent=l+'. Seite offen lassen.';clearInterval(takt);takt=setInterval(tick,250);tick()};
+$('stop').onclick=()=>{clearInterval(takt);$('uhr').hidden=true};
+// Spieluhr: gemeinfreie Melodien als [Ton, Schläge], dazu ein Akkord je Takt (3 Schläge)
+const zeile='C4 .5 F4 .75 F4 .25 F4 1.5 G4 .5 A4 .75 A4 .25 A4 1.5 A4 .5 G4 .5 A4 .5 B4 1 E4 1 G4 1 F4 1.5 ';
+const LIED=[{bpm:88,auf:.5,m:zeile+zeile+'C5 .5 C5 .5 A4 .5 D5 1.5 C5 .5 C5 .5 B4 .5 B4 1.5 B4 .5 B4 .5 G4 .5 C5 1.5 B4 .5 B4 .5 A4 .5 A4 1.5 '+zeile,a:'F F C F F F C F F G C F F F C F'},
+{bpm:84,auf:0,m:'G4 1.5 A4 .5 G4 1 E4 3 G4 1.5 A4 .5 G4 1 E4 3 D5 2 D5 1 H4 3 C5 2 C5 1 G4 3 '+'A4 2 A4 1 C5 1.5 H4 .5 A4 1 G4 1.5 A4 .5 G4 1 E4 3 '.repeat(2)+'D5 2 D5 1 F5 1.5 D5 .5 H4 1 C5 3 E5 3 C5 1 G4 1 E4 1 G4 1.5 F4 .5 D4 1 C4 6',a:'c c c c g g c c f f c c f f c c g g c c c g c c'}];
+const HT={C:0,D:2,E:4,F:5,G:7,A:9,B:10,H:11},hz=n=>440*2**((HT[n[0]]+12*(+n[1]+1)-69)/12);
+const AK={F:['F3','A3','C4'],C:['C3','B3','E4'],G:['G3','B3','D4'],c:['C3','G3','E4'],g:['G3','H3','F4'],f:['F3','A3','C4']};
+const noten=L=>{const o=[];let t=0;const w=L.m.trim().split(/\s+/);for(let i=0;i<w.length;i+=2){o.push([t,hz(w[i])*2,.13]);t+=+w[i+1]}const len=t;L.a.split(' ').forEach((k,b)=>AK[k].forEach((x,j)=>{const z=L.auf+b*3+j;if(z<len)o.push([z,hz(x),j?.045:.07])}));o.sort((a,b)=>a[0]-b[0]);return{o,len,s:60/L.bpm}};
+const glocke=(c,ziel,f,t,v)=>[[1,1,1.9],[2,.35,1.1],[4.1,.12,.4]].forEach(([k,l,d])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*l,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ziel);o.start(t);o.stop(t+d+.05)});
+let spielt=false,laut,mt,li=0,ni=0,t0=0,st;
+const nach=()=>{while(spielt){if(ni>=st.o.length){t0+=(st.len+3)*st.s;li=(li+1)%LIED.length;st=noten(LIED[li]);ni=0}const n=st.o[ni],t=t0+n[0]*st.s;if(t>ac.currentTime+1.2)break;if(t>=ac.currentTime-.05)glocke(ac,laut,n[1],Math.max(t,ac.currentTime),n[2]);ni++}};
+const knopf=()=>document.querySelectorAll('.mus').forEach(b=>{b.textContent=spielt?'Musik aus':'Musik an';b.setAttribute('aria-pressed',spielt)});
+const aus=()=>{if(!spielt)return;spielt=false;clearInterval(mt);const g=laut;g.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>g.disconnect(),900);knopf()};
+const an=()=>{try{ac=ac||new AudioContext();ac.resume();laut=ac.createGain();laut.gain.value=.8;laut.connect(ac.destination);st=noten(LIED[li]);ni=0;t0=ac.currentTime+.15;spielt=true;nach();mt=setInterval(nach,300)}catch{spielt=false}knopf()};
+document.querySelectorAll('.mus').forEach(b=>b.onclick=()=>spielt?aus():an());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)aus()});
+window.probe=async i=>{const n=noten(LIED[i]),c=new OfflineAudioContext(1,44100*(n.len*n.s+2),44100);n.o.forEach(x=>glocke(c,c.destination,x[1],x[0]*n.s,x[2]));const d=(await c.startRendering()).getChannelData(0);let p=0;for(const v of d)p=Math.max(p,Math.abs(v));return{schlaege:n.len,soll:LIED[i].auf+LIED[i].a.split(' ').length*3,sek:n.len*n.s,spitze:p}};
+// Leiste unten: aktiven Bereich markieren
+const T=[...document.querySelectorAll('#leiste a')],aktiv=()=>{let k=0;T.forEach((a,i)=>{if($(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.45)k=i});T.forEach((a,i)=>i==k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));$('bg').classList.toggle('unten',k>0)};
+addEventListener('scroll',aktiv,{passive:true});aktiv();
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('sig').classList.add('schreib');o.disconnect()}},{threshold:.6}).observe($('sig'));
+// Stern knipst den Baum an, Kugeln klingen
+const klang=(f,t=0,v=.3)=>{try{ac=ac||new AudioContext();ac.resume();glocke(ac,ac.destination,f,ac.currentTime+.02+t,v)}catch{}};
+const taste=(el,tu)=>{el.addEventListener('click',tu);el.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();tu()}})};
+const KU=[...document.querySelectorAll('#zweig g[data-t]')];
+// G-Dur-Tonleiter: die fünf mittleren Kugeln (Index 4 bis 8) sind G A H C D, damit lässt sich Jingle Bells spielen
+const LEITER=[523.25,587.33,659.26,739.99,783.99,880,987.77,1046.5,1174.66,1318.51,1479.98,1567.98,1760];
+const wackel=k=>{k.classList.remove('schwing');k.getBoundingClientRect();k.classList.add('schwing')};
+KU.forEach((k,i)=>{taste(k,()=>{klang(LEITER[i]);wackel(k)});k.onanimationend=()=>k.classList.remove('schwing')});
+const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const funke=(x,y,dx,dy,q,ms)=>{const f=document.createElement('i');f.style.cssText=`width:${q}px;height:${q}px`;$('schuss').append(f);f.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+dx}px,${y+dy}px) scale(.2)`,opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'}).onfinish=()=>f.remove()};
+// Refrain: Kugel-Index und Schläge
+const JB='6 1 6 1 6 2 6 1 6 1 6 2 6 1 8 1 4 1.5 5 .5 6 4 7 1 7 1 7 1.5 7 .5 7 1 6 1 6 1 6 .5 6 .5 6 1 5 1 5 1 6 1 5 2 8 2'.split(' ').map(Number),BASS=[196,196,196,196,261.63,196,220,146.83];
+let laeuft=false;
+const jingle=()=>{const S=.29;let t=0;for(let i=0;i<JB.length;i+=2){const k=JB[i];klang(LEITER[k],t*S,.24);setTimeout(()=>wackel(KU[k]),t*S*1000+20);t+=JB[i+1]}
+ BASS.forEach((f,b)=>{klang(f*2,b*4*S,.09);klang(f*3,(b*4+2)*S,.07)});
+ // Schlusston, alle Kugeln schwingen
+ klang(LEITER[4],t*S,.24);klang(LEITER[6],t*S,.16);klang(LEITER[8],t*S,.16);setTimeout(()=>{KU.forEach(wackel);$('tipp').textContent='Jetzt du: Spiel auf den Kugeln!';laeuft=false},t*S*1000+20)};
+const flug=()=>{const a=$('stern').getBoundingClientRect(),z=KU[6].querySelector('.hof').getBoundingClientRect(),x0=a.left+a.width/2,y0=a.top+a.height/2,x1=z.left+z.width/2,y1=z.top+z.height/2,w=Math.min(150,innerWidth*.36);
+ // Kurve: erst Schwung nach rechts unten, dann von links in die mittlere Kugel
+ const P=[[x0,y0],[x0+w*1.5,y0+90],[x0+w*.9,y1-10],[x1,y1]],pt=u=>[0,1].map(k=>(1-u)**3*P[0][k]+3*(1-u)**2*u*P[1][k]+3*(1-u)*u*u*P[2][k]+u**3*P[3][k]);
+ const D=1000,st=document.createElement('div');st.innerHTML=`<svg viewBox="0 0 80 80" style="width:56px">${stern(40,40,34)}</svg>`;$('schuss').append(st);$('pic').classList.add('weg');
+ const K=[];for(let i=0;i<=30;i++){const[x,y]=pt(i/30);K.push({transform:`translate(${x-28}px,${y-28}px) rotate(${i*30}deg) scale(${1.15-i/30*.55})`})}
+ const an=st.animate(K,{duration:D,easing:'cubic-bezier(.45,.05,.75,.6)',fill:'forwards'});
+ const sp=setInterval(()=>{const m=st.getBoundingClientRect();for(let i=0;i<3;i++)funke(m.left+m.width/2,m.top+m.height/2,(Math.random()-.5)*46,Math.random()*50,4+Math.random()*6,700)},28);
+ an.onfinish=()=>{clearInterval(sp);st.remove();for(let i=0;i<26;i++){const w=i/26*6.283,q=50+Math.random()*70;funke(x1,y1,Math.cos(w)*q,Math.sin(w)*q,5+Math.random()*6,800)}
+  jingle();setTimeout(()=>{$('pic').classList.remove('weg');$('stern').animate([{transform:'scale(0) rotate(-180deg)'},{transform:'scale(1.25)',offset:.7},{transform:'none'}],{duration:600})},500)}};
+taste($('stern'),()=>{if(laeuft)return;laeuft=true;aus();$('pic').classList.add('an');[784,988,1175,1568,1976].forEach((f,i)=>klang(f,i*.12,.12));
+ if(ruhig())return jingle();const hoch=scrollY>10;if(hoch)scrollTo({top:0,behavior:'smooth'});setTimeout(flug,hoch?500:120)});
+zeig();wo();
+}</script></body></html>
