@@ -29,7 +29,7 @@ svg{display:block;width:100%;height:auto}[hidden]{display:none!important}#blatt{
 <style>
 #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(90% 50% at 50% 38%,#a3202f,#0000 75%),radial-gradient(100% 50% at 0% 100%,#17684a,#0000 75%),radial-gradient(90% 45% at 100% 82%,#0f5039,#0000 75%),radial-gradient(80% 40% at 100% 0%,#6d1020,#0000 75%),#2a0a12}
 .bo{position:absolute;border-radius:50%}.fl{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:schnee linear infinite}@keyframes schnee{to{transform:translate(36px,104vh)}}.unten .fl{animation-play-state:paused}
-#zweig{position:absolute;top:0;left:50%;width:1300px;transform:translateX(-50%)}#zweig g{cursor:pointer;transform-box:fill-box;transform-origin:50% 0}#zweig g:focus-visible{outline:2px solid #fff}#zweig .schwing{animation:schwing .7s ease-out}#zweig .hof{opacity:0}#zweig .schwing .hof{animation:hof .7s ease-out}@keyframes hof{12%{opacity:1}}.weg #stern{visibility:hidden}#schuss{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none}#schuss>*{position:absolute;left:0;top:0}#schuss i{border-radius:50%;background:#ffe9b0;box-shadow:0 0 8px 2px #ffc95a}@keyframes schwing{20%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}}
+#zweig{position:absolute;top:0;left:50%;width:1300px;transform:translateX(-50%)}#zweig g{cursor:pointer;transform-box:fill-box;transform-origin:50% 0}#zweig g:focus-visible{outline:2px solid #fff}#zweig .schwing{animation:schwing .7s ease-out}#zweig .hof{opacity:0}#zweig .hell .hof{opacity:1}#zweig .schwing .hof{animation:hof .7s ease-out}@keyframes hof{12%{opacity:1}}.weg #stern{visibility:hidden}#schuss{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none}#schuss>*{position:absolute;left:0;top:0}#schuss i{border-radius:50%;background:#ffe9b0;box-shadow:0 0 8px 2px #ffc95a}@keyframes schwing{20%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}}
 #stern{cursor:pointer;transform-box:fill-box;transform-origin:center;animation:ruf 2.2s ease-in-out infinite}@keyframes ruf{50%{transform:scale(1.13)}}.an #stern{animation:none}
 #pic .li,#pic .sch{opacity:0;transition:opacity .5s}.an .li,.an .sch{opacity:1!important}.an .li:nth-of-type(3n){animation:fun 1.6s infinite alternate}.an .li:nth-of-type(3n+1){animation:fun 1.6s .8s infinite alternate}@keyframes fun{to{opacity:.35}}
 .haube{position:absolute;left:14px;right:14px;top:-13px;width:calc(100% - 28px);height:34px;z-index:1}.panel,#ende .in{position:relative}#zweig g:focus:not(:focus-visible),#stern:focus:not(:focus-visible){outline:none}.kf{z-index:2}section{padding-top:26px}
@@ -168,9 +168,11 @@ B.onkeydown=e=>{if(e.key=='ArrowRight'){e.preventDefault();geh(Math.min(N-1,pos+
 $('neu').onclick=()=>{da=[];zeig();$('kuehl').hidden=$('neu').hidden=true;geh(0);scrollTo({top:0,behavior:'smooth'})};
 // Timer
 let ziel=0,takt,ac,letzt=0,name='';
+// Ton wecken: 'playback' lässt ihn auf dem iPhone auch bei Stummschalter spielen
+const wach=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}if(!ac||ac.state=='closed')ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume()};
 const piep=()=>{try{for(let i=0;i<3;i++){const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=880;v.gain.value=.25;o.connect(v).connect(ac.destination);o.start(ac.currentTime+i*.3);o.stop(ac.currentTime+i*.3+.16)}}catch{}};
 const tick=()=>{const r=Math.max(0,Math.ceil((ziel-Date.now())/1000));$('rest').textContent=(r/60|0)+':'+String(r%60).padStart(2,'0');if(!r){$('uhr').className='fertig';$('ul').textContent=name+': Zeit ist um!';aus();if(Date.now()-letzt>2000){letzt=Date.now();piep()}}};
-const start=(min,l)=>{try{ac=ac||new AudioContext();ac.resume()}catch{}name=l;ziel=Date.now()+min*6e4;$('uhr').className='';$('uhr').hidden=false;$('ul').textContent=l+'. Seite offen lassen.';clearInterval(takt);takt=setInterval(tick,250);tick()};
+const start=(min,l)=>{try{wach()}catch{}name=l;ziel=Date.now()+min*6e4;$('uhr').className='';$('uhr').hidden=false;$('ul').textContent=l+'. Seite offen lassen.';clearInterval(takt);takt=setInterval(tick,250);tick()};
 $('stop').onclick=()=>{clearInterval(takt);$('uhr').hidden=true};
 // Spieluhr: gemeinfreie Melodien als [Ton, Schläge], dazu ein Akkord je Takt (3 Schläge)
 const zeile='C4 .5 F4 .75 F4 .25 F4 1.5 G4 .5 A4 .75 A4 .25 A4 1.5 A4 .5 G4 .5 A4 .5 B4 1 E4 1 G4 1 F4 1.5 ';
@@ -184,7 +186,7 @@ let spielt=false,laut,mt,li=0,ni=0,t0=0,st;
 const nach=()=>{while(spielt){if(ni>=st.o.length){t0+=(st.len+3)*st.s;li=(li+1)%LIED.length;st=noten(LIED[li]);ni=0}const n=st.o[ni],t=t0+n[0]*st.s;if(t>ac.currentTime+1.2)break;if(t>=ac.currentTime-.05)glocke(ac,laut,n[1],Math.max(t,ac.currentTime),n[2]);ni++}};
 const knopf=()=>document.querySelectorAll('.mus').forEach(b=>{b.textContent=spielt?'Musik aus':'Musik an';b.setAttribute('aria-pressed',spielt)});
 const aus=()=>{if(!spielt)return;spielt=false;clearInterval(mt);const g=laut;g.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(()=>g.disconnect(),900);knopf()};
-const an=()=>{try{ac=ac||new AudioContext();ac.resume();laut=ac.createGain();laut.gain.value=.8;laut.connect(ac.destination);st=noten(LIED[li]);ni=0;t0=ac.currentTime+.15;spielt=true;nach();mt=setInterval(nach,300)}catch{spielt=false}knopf()};
+const an=()=>{try{wach();laut=ac.createGain();laut.gain.value=.8;laut.connect(ac.destination);st=noten(LIED[li]);ni=0;t0=ac.currentTime+.15;spielt=true;nach();mt=setInterval(nach,300)}catch{spielt=false}knopf()};
 document.querySelectorAll('.mus').forEach(b=>b.onclick=()=>spielt?aus():an());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)aus()});
 window.probe=async i=>{const n=noten(LIED[i]),c=new OfflineAudioContext(1,44100*(n.len*n.s+2),44100);n.o.forEach(x=>glocke(c,c.destination,x[1],x[0]*n.s,x[2]));const d=(await c.startRendering()).getChannelData(0);let p=0;for(const v of d)p=Math.max(p,Math.abs(v));return{schlaege:n.len,soll:LIED[i].auf+LIED[i].a.split(' ').length*3,sek:n.len*n.s,spitze:p}};
@@ -193,12 +195,12 @@ const T=[...document.querySelectorAll('#leiste a')],aktiv=()=>{let k=0;T.forEach
 addEventListener('scroll',aktiv,{passive:true});aktiv();
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('sig').classList.add('schreib');o.disconnect()}},{threshold:.6}).observe($('sig'));
 // Stern knipst den Baum an, Kugeln klingen
-const klang=(f,t=0,v=.3)=>{try{ac=ac||new AudioContext();ac.resume();glocke(ac,ac.destination,f,ac.currentTime+.02+t,v)}catch{}};
+const klang=(f,t=0,v=.3)=>{try{wach();glocke(ac,ac.destination,f,ac.currentTime+.02+t,v)}catch{}};
 const taste=(el,tu)=>{el.addEventListener('click',tu);el.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();tu()}})};
 const KU=[...document.querySelectorAll('#zweig g[data-t]')];
 // G-Dur-Tonleiter: die fünf mittleren Kugeln (Index 4 bis 8) sind G A H C D, damit lässt sich Jingle Bells spielen
 const LEITER=[523.25,587.33,659.26,739.99,783.99,880,987.77,1046.5,1174.66,1318.51,1479.98,1567.98,1760];
-const wackel=k=>{k.classList.remove('schwing');k.getBoundingClientRect();k.classList.add('schwing')};
+const wackel=k=>{if(ruhig()){k.classList.add('hell');setTimeout(()=>k.classList.remove('hell'),230);return}k.classList.remove('schwing');k.getBoundingClientRect();k.classList.add('schwing')};
 KU.forEach((k,i)=>{taste(k,()=>{klang(LEITER[i]);wackel(k)});k.onanimationend=()=>k.classList.remove('schwing')});
 const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const funke=(x,y,dx,dy,q,ms)=>{const f=document.createElement('i');f.style.cssText=`width:${q}px;height:${q}px`;$('schuss').append(f);f.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+dx}px,${y+dy}px) scale(.2)`,opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'}).onfinish=()=>f.remove()};
@@ -216,9 +218,9 @@ const flug=()=>{const a=$('stern').getBoundingClientRect(),z=KU[6].querySelector
  const K=[];for(let i=0;i<=30;i++){const[x,y]=pt(i/30);K.push({transform:`translate(${x-28}px,${y-28}px) rotate(${i*30}deg) scale(${1.15-i/30*.55})`})}
  const an=st.animate(K,{duration:D,easing:'cubic-bezier(.45,.05,.75,.6)',fill:'forwards'});
  const sp=setInterval(()=>{const m=st.getBoundingClientRect();for(let i=0;i<3;i++)funke(m.left+m.width/2,m.top+m.height/2,(Math.random()-.5)*46,Math.random()*50,4+Math.random()*6,700)},28);
- an.onfinish=()=>{clearInterval(sp);st.remove();for(let i=0;i<26;i++){const w=i/26*6.283,q=50+Math.random()*70;funke(x1,y1,Math.cos(w)*q,Math.sin(w)*q,5+Math.random()*6,800)}
-  jingle();setTimeout(()=>{$('pic').classList.remove('weg');$('stern').animate([{transform:'scale(0) rotate(-180deg)'},{transform:'scale(1.25)',offset:.7},{transform:'none'}],{duration:600})},500)}};
+ let da=false;const landen=()=>{if(da)return;da=true;clearInterval(sp);st.remove();for(let i=0;i<26;i++){const w=i/26*6.283,q=50+Math.random()*70;funke(x1,y1,Math.cos(w)*q,Math.sin(w)*q,5+Math.random()*6,800)}
+  jingle();setTimeout(()=>{$('pic').classList.remove('weg');$('stern').animate([{transform:'scale(0) rotate(-180deg)'},{transform:'scale(1.25)',offset:.7},{transform:'none'}],{duration:600})},500)};an.onfinish=landen;setTimeout(landen,D+250)};
 taste($('stern'),()=>{if(laeuft)return;laeuft=true;aus();$('pic').classList.add('an');[784,988,1175,1568,1976].forEach((f,i)=>klang(f,i*.12,.12));
- if(ruhig())return jingle();const hoch=scrollY>10;if(hoch)scrollTo({top:0,behavior:'smooth'});setTimeout(flug,hoch?500:120)});
+ if(ruhig()){wackel(KU[6]);return setTimeout(jingle,600)}const hoch=scrollY>10;if(hoch)scrollTo({top:0,behavior:'smooth'});setTimeout(flug,hoch?500:120)});
 zeig();wo();
 }</script></body></html>
