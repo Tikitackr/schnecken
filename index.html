@@ -91,6 +91,10 @@ h1 br{display:none}h1{font-size:min(7.9vw,38px);white-space:nowrap}#top p{font-s
 #zut label{min-height:47px}#zut{font-size:16px}
 .bal{margin:10px 0 4px}.karte h3{font-size:22px;margin:4px 0 5px}.karte p{font-size:17px;line-height:1.34}.karte .tip{font-size:14.5px;margin-top:6px}.karte button{margin:10px 0 6px;min-height:46px;font-size:16px}.nav{margin-top:10px}.nav button{min-height:50px;font-size:17px}
 .karte svg{height:clamp(90px,calc(100svh - 440px),230px)}
+/* Kochkarte endet immer über dem Menü; das Bild füllt den Platz, den der Text übrig lässt */
+#kochen .panel{display:flex;flex-direction:column;height:calc(100svh - 116px);min-height:415px;max-height:680px}#kochen .panel>*{flex:none}
+#kochen #bahn{flex:1 1 0;min-height:0}.karte{display:flex;flex-direction:column;height:100%}.karte>div{flex:none}.karte>svg{flex:1 1 0;min-height:0;height:auto;margin-bottom:4px}.karte .tip:empty{display:none}
+#ende{padding-top:34px}
 #leiste a,#leiste button{min-height:48px}#leiste{bottom:calc(8px + env(safe-area-inset-bottom,0px))}.ab{height:74px}
 html{scroll-padding-top:0}
 }
