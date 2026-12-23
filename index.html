@@ -4,9 +4,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Ein Weihnachtsrezept von Thomas. Tippe auf den Stern!">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Blätterteig-Schnecken">
-<meta property="og:description" content="Ein Weihnachtsrezept von Thomas. Tippe auf den Stern!">
-<meta property="og:url" content="https://tikitackr.github.io/schnecken/"><meta property="og:image" content="https://tikitackr.github.io/schnecken/vorschau.jpg">
+<meta property="og:title" content="Ein kleines Weihnachtsgeschenk für euch 🎁">
+<meta property="og:description" content="Tippt auf den Stern und macht den Ton an!">
+<meta property="og:image" content="https://tikitackr.github.io/schnecken/geschenk.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
@@ -29,7 +29,7 @@ svg{display:block;width:100%;height:auto}[hidden]{display:none!important}#blatt{
 <style>
 #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(90% 50% at 50% 38%,#a3202f,#0000 75%),radial-gradient(100% 50% at 0% 100%,#17684a,#0000 75%),radial-gradient(90% 45% at 100% 82%,#0f5039,#0000 75%),radial-gradient(80% 40% at 100% 0%,#6d1020,#0000 75%),#2a0a12}
 .bo{position:absolute;border-radius:50%}.fl{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:schnee linear infinite}@keyframes schnee{to{transform:translate(36px,104vh)}}.unten .fl{animation-play-state:paused}
-#zweig{position:absolute;top:0;left:50%;width:1300px;transform:translateX(-50%)}#zweig g{cursor:pointer;transform-box:fill-box;transform-origin:50% 0}#zweig g:focus-visible{outline:2px solid #fff}#zweig .schwing{animation:schwing .7s ease-out}#zweig .hof{opacity:0}#zweig .hell .hof{opacity:1}#zweig .schwing .hof{animation:hof .7s ease-out}@keyframes hof{12%{opacity:1}}.weg #stern{visibility:hidden}#schuss{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none}#schuss>*{position:absolute;left:0;top:0}#schuss i{border-radius:50%;background:#ffe9b0;box-shadow:0 0 8px 2px #ffc95a}@keyframes schwing{20%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}}
+#zweig{position:absolute;top:0;left:50%;width:1300px;transform:translateX(-50%)}#zweig g{cursor:pointer;transform-box:fill-box;transform-origin:50% 0}#zweig g:focus-visible{outline:2px solid #fff}#zweig .schwing{animation:schwing .7s ease-out}#zweig .hof{opacity:0}#zweig .hell .hof{opacity:1}#zweig .schwing .hof{animation:hof .7s ease-out}@keyframes hof{12%{opacity:1}}.weg #stern{visibility:hidden}.gala .li circle{animation:gala .42s 4 alternate ease-in-out;transform-box:fill-box;transform-origin:center}@keyframes gala{to{transform:scale(1.7)}}#schuss{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none}#schuss>*{position:absolute;left:0;top:0}#schuss i{border-radius:50%;background:#ffe9b0;box-shadow:0 0 8px 2px #ffc95a}@keyframes schwing{20%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}70%{transform:rotate(4deg)}}
 #stern{cursor:pointer;transform-box:fill-box;transform-origin:center;animation:ruf 2.2s ease-in-out infinite}@keyframes ruf{50%{transform:scale(1.13)}}.an #stern{animation:none}
 #pic .li,#pic .sch{opacity:0;transition:opacity .5s}.an .li,.an .sch{opacity:1!important}.an .li:nth-of-type(3n){animation:fun 1.6s infinite alternate}.an .li:nth-of-type(3n+1){animation:fun 1.6s .8s infinite alternate}@keyframes fun{to{opacity:.35}}
 .haube{position:absolute;left:14px;right:14px;top:-13px;width:calc(100% - 28px);height:34px;z-index:1}.panel,#ende .in{position:relative}#zweig g:focus:not(:focus-visible),#stern:focus:not(:focus-visible){outline:none}.kf{z-index:2}section{padding-top:26px}
@@ -207,10 +207,32 @@ const funke=(x,y,dx,dy,q,ms)=>{const f=document.createElement('i');f.style.cssTe
 // Refrain: Kugel-Index und Schläge
 const JB='6 1 6 1 6 2 6 1 6 1 6 2 6 1 8 1 4 1.5 5 .5 6 4 7 1 7 1 7 1.5 7 .5 7 1 6 1 6 1 6 .5 6 .5 6 1 5 1 5 1 6 1 5 2 8 2'.split(' ').map(Number),BASS=[196,196,196,196,261.63,196,220,146.83];
 let laeuft=false;
-const jingle=()=>{const S=.29;let t=0;for(let i=0;i<JB.length;i+=2){const k=JB[i];klang(LEITER[k],t*S,.24);setTimeout(()=>wackel(KU[k]),t*S*1000+20);t+=JB[i+1]}
+const jingle=st=>{const S=.29,N=[];let t=0;for(let i=0;i<JB.length;i+=2){const k=JB[i];klang(LEITER[k],t*S,.24);setTimeout(()=>wackel(KU[k]),t*S*1000+20);N.push([t*S*1000,k]);t+=JB[i+1]}
  BASS.forEach((f,b)=>{klang(f*2,b*4*S,.09);klang(f*3,(b*4+2)*S,.07)});
- // Schlusston, alle Kugeln schwingen
- klang(LEITER[4],t*S,.24);klang(LEITER[6],t*S,.16);klang(LEITER[8],t*S,.16);setTimeout(()=>{KU.forEach(wackel);$('tipp').textContent='Jetzt du: Spiel auf den Kugeln!';laeuft=false},t*S*1000+20)};
+ const T=t*S*1000,R=950,sanft=ruhig(),t0=performance.now();N.push([T,8]);
+ // Schlussakkord: alle Kugeln schwingen, danach perlt es hoch, wenn der Stern oben ankommt
+ klang(LEITER[4],t*S,.24);klang(LEITER[6],t*S,.16);klang(LEITER[8],t*S,.16);setTimeout(()=>KU.forEach(wackel),T+20);
+ [784,988,1175,1568,1976,2349].forEach((f,i)=>klang(f,(T+R)/1000+i*.07,.13));
+ // Schlagpunkt unter jeder Kugel (in Seitenkoordinaten), der Stern schlägt von unten an
+ const Q=KU.map(k=>{const b=k.querySelector('.hof').getBoundingClientRect();return[b.left+b.width/2,b.top+scrollY+b.height/2+b.height/3.8+19]});
+ let i=0,fertig=false,letzte=0,von;
+ const setz=(x,y,w,g)=>st.style.transform=`translate(${x-28}px,${y-28}px) rotate(${w}deg) scale(${g})`;
+ const oben=()=>{if(fertig)return;fertig=true;st.remove();$('pic').classList.remove('weg');const a=$('stern').getBoundingClientRect(),x=a.left+a.width/2,y=a.top+a.height/2;
+  $('stern').animate([{transform:'scale(.7)'},{transform:'scale(1.35)',offset:.45},{transform:'none'}],{duration:600});
+  if(!sanft){for(let n=0;n<30;n++){const w=n/30*6.283,q=50+Math.random()*80;funke(x,y,Math.cos(w)*q,Math.sin(w)*q,5+Math.random()*7,900)}
+   document.querySelectorAll('#pic .li').forEach((l,n)=>{const b=l.getBoundingClientRect();setTimeout(()=>{for(let m=0;m<5;m++)funke(b.left+b.width/2,b.top+b.height/2,(Math.random()-.5)*70,(Math.random()-.7)*60,4+Math.random()*5,800)},n*45)});
+   $('pic').classList.add('gala');setTimeout(()=>$('pic').classList.remove('gala'),1700)}
+  $('tipp').textContent='Jetzt du: Spiel auf den Kugeln!';laeuft=false};
+ const bild=jetzt=>{if(fertig)return;const z=Math.max(0,jetzt-t0);
+  if(z<T){while(i<N.length-2&&z>=N[i+1][0])i++;const[a,k]=N[i],[b,l]=N[i+1],q=(z-a)/(b-a),e=q*q*(3-2*q),lang=b-a>450,tief=sanft?0:Math.min(46,(b-a)*.085);
+   const x=Q[k][0]+(Q[l][0]-Q[k][0])*e,y=Q[k][1]+(Q[l][1]-Q[k][1])*e+Math.sin(q*3.1416)*tief-scrollY;setz(x,y,sanft?0:lang?e*360:0,.82);von=[x,y];
+   if(!sanft&&jetzt-letzte>60){letzte=jetzt;funke(x,y,(Math.random()-.5)*30,20+Math.random()*30,3+Math.random()*4,500)}}
+  else{const p=Math.min(1,(z-T)/R),u=p*p*(3-2*p),a=$('stern').getBoundingClientRect(),x1=a.left+a.width/2,y1=a.top+a.height/2,v=von||[x1,y1],mx=x1-Math.min(190,innerWidth*.48),my=(v[1]+y1)/2;
+   const x=(1-u)**2*v[0]+2*(1-u)*u*mx+u*u*x1,y=(1-u)**2*v[1]+2*(1-u)*u*my+u*u*y1;setz(x,y,sanft?0:-u*720,.82+u*.33*(a.width/60));
+   if(!sanft&&jetzt-letzte>26){letzte=jetzt;for(let n=0;n<3;n++)funke(x,y,(Math.random()-.5)*46,Math.random()*46,4+Math.random()*6,700)}
+   if(p>=1)return oben()}
+  requestAnimationFrame(bild)};
+ requestAnimationFrame(bild);setTimeout(oben,T+R+500)};
 const flug=()=>{const a=$('stern').getBoundingClientRect(),z=KU[6].querySelector('.hof').getBoundingClientRect(),x0=a.left+a.width/2,y0=a.top+a.height/2,x1=z.left+z.width/2,y1=z.top+z.height/2,w=Math.min(150,innerWidth*.36);
  // Kurve: erst Schwung nach rechts unten, dann von links in die mittlere Kugel
  const P=[[x0,y0],[x0+w*1.5,y0+90],[x0+w*.9,y1-10],[x1,y1]],pt=u=>[0,1].map(k=>(1-u)**3*P[0][k]+3*(1-u)**2*u*P[1][k]+3*(1-u)*u*u*P[2][k]+u**3*P[3][k]);
@@ -221,8 +243,8 @@ const flug=()=>{const a=$('stern').getBoundingClientRect(),z=KU[6].querySelector
   if(!sanft&&t-letzte>28){letzte=t;for(let i=0;i<3;i++)funke(x,y,(Math.random()-.5)*46,Math.random()*50,4+Math.random()*6,700)}
   p<1?requestAnimationFrame(bild):landen()};
  st.style.transform=`translate(${x0-28}px,${y0-28}px) scale(1.15)`;
- const landen=()=>{if(da)return;da=true;st.remove();if(!sanft)for(let i=0;i<26;i++){const w=i/26*6.283,q=50+Math.random()*70;funke(x1,y1,Math.cos(w)*q,Math.sin(w)*q,5+Math.random()*6,800)}
-  jingle();setTimeout(()=>{$('pic').classList.remove('weg');$('stern').animate([{transform:'scale(0) rotate(-180deg)'},{transform:'scale(1.25)',offset:.7},{transform:'none'}],{duration:600})},500)};requestAnimationFrame(bild);setTimeout(landen,D+400)};
+ const landen=()=>{if(da)return;da=true;if(!sanft)for(let i=0;i<26;i++){const w=i/26*6.283,q=50+Math.random()*70;funke(x1,y1,Math.cos(w)*q,Math.sin(w)*q,5+Math.random()*6,800)}
+  jingle(st)};requestAnimationFrame(bild);setTimeout(landen,D+400)};
 taste($('stern'),()=>{if(laeuft)return;laeuft=true;aus();$('pic').classList.add('an');[784,988,1175,1568,1976].forEach((f,i)=>klang(f,i*.12,.12));
  const hoch=scrollY>10;if(hoch)scrollTo({top:0,behavior:'smooth'});setTimeout(flug,hoch?500:120)});
 zeig();wo();
